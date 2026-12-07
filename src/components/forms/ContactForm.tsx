@@ -69,20 +69,20 @@ export const ContactForm: React.FC = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-white border border-cygnusa-border rounded-[8px] p-6 sm:p-8 shadow-card space-y-5"
+      className="bg-white border border-cygnusa-border rounded-xl p-6 sm:p-8 shadow-card space-y-5"
       noValidate
     >
-      <div className="border-b border-cygnusa-border/60 pb-4 mb-2">
+      <div className="border-b border-cygnusa-border/70 pb-4 mb-2">
         <h3 className="text-xl font-bold font-heading text-cygnusa-void">
           Schedule a Technology Consultation
         </h3>
-        <p className="text-xs text-cygnusa-mist mt-1">
+        <p className="text-xs sm:text-sm text-cygnusa-mist mt-1 font-sans">
           Tell us about your systems, goals, or upcoming project.
         </p>
       </div>
 
       {serverError && (
-        <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded flex items-center gap-2">
+        <div className="p-3 bg-red-50 border border-cygnusa-error/40 text-cygnusa-error text-xs rounded-[5px] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{serverError}</span>
         </div>
@@ -93,9 +93,9 @@ export const ContactForm: React.FC = () => {
         <div>
           <label
             htmlFor="fullName"
-            className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5"
+            className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
           >
-            Full Name <span className="text-red-500">*</span>
+            Full Name <span className="text-cygnusa-error">*</span>
           </label>
           <input
             id="fullName"
@@ -103,10 +103,12 @@ export const ContactForm: React.FC = () => {
             placeholder="e.g. John Doe"
             {...register('fullName')}
             aria-invalid={Boolean(errors.fullName)}
-            className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-cygnusa-border rounded-[4px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky focus:border-transparent transition-all"
+            className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all ${
+              errors.fullName ? 'border-cygnusa-error' : 'border-cygnusa-border'
+            }`}
           />
           {errors.fullName && (
-            <span className="text-xs text-red-600 mt-1 block">
+            <span className="text-xs text-cygnusa-error mt-1 block">
               {errors.fullName.message}
             </span>
           )}
@@ -115,9 +117,9 @@ export const ContactForm: React.FC = () => {
         <div>
           <label
             htmlFor="email"
-            className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5"
+            className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
           >
-            Business Email <span className="text-red-500">*</span>
+            Business Email <span className="text-cygnusa-error">*</span>
           </label>
           <input
             id="email"
@@ -125,10 +127,12 @@ export const ContactForm: React.FC = () => {
             placeholder="e.g. john@company.com"
             {...register('email')}
             aria-invalid={Boolean(errors.email)}
-            className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-cygnusa-border rounded-[4px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky focus:border-transparent transition-all"
+            className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all ${
+              errors.email ? 'border-cygnusa-error' : 'border-cygnusa-border'
+            }`}
           />
           {errors.email && (
-            <span className="text-xs text-red-600 mt-1 block">
+            <span className="text-xs text-cygnusa-error mt-1 block">
               {errors.email.message}
             </span>
           )}
@@ -140,9 +144,9 @@ export const ContactForm: React.FC = () => {
         <div>
           <label
             htmlFor="phone"
-            className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5"
+            className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
           >
-            Phone Number <span className="text-red-500">*</span>
+            Phone Number <span className="text-cygnusa-error">*</span>
           </label>
           <input
             id="phone"
@@ -150,10 +154,12 @@ export const ContactForm: React.FC = () => {
             placeholder="+91-98840 81174"
             {...register('phone')}
             aria-invalid={Boolean(errors.phone)}
-            className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-cygnusa-border rounded-[4px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky focus:border-transparent transition-all"
+            className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all ${
+              errors.phone ? 'border-cygnusa-error' : 'border-cygnusa-border'
+            }`}
           />
           {errors.phone && (
-            <span className="text-xs text-red-600 mt-1 block">
+            <span className="text-xs text-cygnusa-error mt-1 block">
               {errors.phone.message}
             </span>
           )}
@@ -162,9 +168,9 @@ export const ContactForm: React.FC = () => {
         <div>
           <label
             htmlFor="company"
-            className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5"
+            className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
           >
-            Company Name <span className="text-red-500">*</span>
+            Company Name <span className="text-cygnusa-error">*</span>
           </label>
           <input
             id="company"
@@ -172,10 +178,12 @@ export const ContactForm: React.FC = () => {
             placeholder="e.g. Acme Enterprise"
             {...register('company')}
             aria-invalid={Boolean(errors.company)}
-            className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-cygnusa-border rounded-[4px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky focus:border-transparent transition-all"
+            className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all ${
+              errors.company ? 'border-cygnusa-error' : 'border-cygnusa-border'
+            }`}
           />
           {errors.company && (
-            <span className="text-xs text-red-600 mt-1 block">
+            <span className="text-xs text-cygnusa-error mt-1 block">
               {errors.company.message}
             </span>
           )}
@@ -186,15 +194,17 @@ export const ContactForm: React.FC = () => {
       <div>
         <label
           htmlFor="service"
-          className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5"
+          className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
         >
-          Service of Interest <span className="text-red-500">*</span>
+          Service of Interest <span className="text-cygnusa-error">*</span>
         </label>
         <select
           id="service"
           {...register('service')}
           aria-invalid={Boolean(errors.service)}
-          className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-cygnusa-border rounded-[4px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky focus:border-transparent transition-all text-cygnusa-void"
+          className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all text-cygnusa-void ${
+            errors.service ? 'border-cygnusa-error' : 'border-cygnusa-border'
+          }`}
         >
           <option value="">Select a capability...</option>
           {SERVICES.map((s) => (
@@ -207,7 +217,7 @@ export const ContactForm: React.FC = () => {
           </option>
         </select>
         {errors.service && (
-          <span className="text-xs text-red-600 mt-1 block">
+          <span className="text-xs text-cygnusa-error mt-1 block">
             {errors.service.message}
           </span>
         )}
@@ -217,9 +227,9 @@ export const ContactForm: React.FC = () => {
       <div>
         <label
           htmlFor="message"
-          className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5"
+          className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
         >
-          Project Details / Challenges <span className="text-red-500">*</span>
+          Project Details / Challenges <span className="text-cygnusa-error">*</span>
         </label>
         <textarea
           id="message"
@@ -227,10 +237,12 @@ export const ContactForm: React.FC = () => {
           placeholder="Briefly describe your technology requirements, current tech stack, or business goals..."
           {...register('message')}
           aria-invalid={Boolean(errors.message)}
-          className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-cygnusa-border rounded-[4px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky focus:border-transparent transition-all resize-none"
+          className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all resize-none ${
+            errors.message ? 'border-cygnusa-error' : 'border-cygnusa-border'
+          }`}
         ></textarea>
         {errors.message && (
-          <span className="text-xs text-red-600 mt-1 block">
+          <span className="text-xs text-cygnusa-error mt-1 block">
             {errors.message.message}
           </span>
         )}
@@ -243,7 +255,7 @@ export const ContactForm: React.FC = () => {
           variant="primary"
           size="lg"
           disabled={isSubmitting}
-          className="w-full font-semibold shadow-sm"
+          className="w-full rounded-[5px] bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white font-semibold shadow-sm"
         >
           {isSubmitting ? (
             <span className="flex items-center gap-2">

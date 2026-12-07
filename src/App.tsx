@@ -14,6 +14,7 @@ import { IndustryDetail } from '@/pages/IndustryDetail';
 import { CaseStudies } from '@/pages/CaseStudies';
 import { Insights } from '@/pages/Insights';
 import { InsightDetail } from '@/pages/InsightDetail';
+import { Partners } from '@/pages/Partners';
 import { Contact } from '@/pages/Contact';
 import { PrivacyPolicy } from '@/pages/PrivacyPolicy';
 import { NotFound } from '@/pages/NotFound';
@@ -56,6 +57,7 @@ export const App: React.FC = () => {
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/insights" element={<Insights />} />
             <Route path="/insights/:slug" element={<InsightDetail />} />
+            <Route path="/partners" element={<Partners />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="*" element={<NotFound />} />

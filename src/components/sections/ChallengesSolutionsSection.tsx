@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Container } from '@/components/layout/Container';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface SolutionItem {
@@ -150,9 +151,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
         {/* SECTION HEADER (Hitachi Vantara Reference Style)             */}
         {/* ============================================================ */}
         <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-          <span className="text-sm font-semibold text-cygnusa-cosmic tracking-tight block mb-2 font-heading">
-            We build customer-first
-          </span>
+          <SectionEyebrow className="mb-2">We build customer-first</SectionEyebrow>
           <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
             Your challenges drive our solutions
           </h2>
@@ -281,7 +280,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
                           </p>
                           <a
                             href={item.ctaHref}
-                            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border-2 border-cygnusa-sky text-cygnusa-sky hover:bg-cygnusa-sky hover:text-white font-semibold text-xs sm:text-[13px] transition-all duration-150 group shadow-sm"
+                            className="inline-flex items-center gap-2 px-5 py-2 rounded-[5px] border-2 border-cygnusa-cosmic text-cygnusa-cosmic hover:bg-cygnusa-cosmic hover:text-white font-semibold text-xs sm:text-[13px] transition-all duration-150 group shadow-sm"
                           >
                             <span>{item.ctaText}</span>
                             <span className="transition-transform duration-150 group-hover:translate-x-1">

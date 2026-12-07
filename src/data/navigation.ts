@@ -916,7 +916,7 @@ export const NAVIGATION_DATA: NavItem[] = [
   {
     id: 'partners',
     label: 'Partners',
-    href: '/contact',
+    href: '/partners',
     hasMegaMenu: true,
     categories: [
       {

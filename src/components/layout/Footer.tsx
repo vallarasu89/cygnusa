@@ -20,13 +20,13 @@ export const Footer: React.FC = () => {
             Innovating with Technology, Delivering with Strategy. Unified IT consulting, cloud infrastructure, and enterprise software engineering.
           </p>
 
-          {/* Social Icons in Circles */}
+          {/* Social Icons */}
           <div className="flex items-center space-x-3 pt-2">
             <a
               href="https://www.linkedin.com/company/cygnusa-technologies"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-sky hover:text-cygnusa-sky transition-colors"
+              className="w-9 h-9 rounded-[5px] border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-cosmic hover:text-cygnusa-cosmic transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-4 h-4" />
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
               href="https://twitter.com/cygnusatech"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-sky hover:text-cygnusa-sky transition-colors"
+              className="w-9 h-9 rounded-[5px] border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-cosmic hover:text-cygnusa-cosmic transition-colors"
               aria-label="Twitter / X"
             >
               <Twitter className="w-4 h-4" />
@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
               href="https://www.instagram.com/cygnusatech"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-sky hover:text-cygnusa-sky transition-colors"
+              className="w-9 h-9 rounded-[5px] border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-cosmic hover:text-cygnusa-cosmic transition-colors"
               aria-label="Instagram"
             >
               <Instagram className="w-4 h-4" />

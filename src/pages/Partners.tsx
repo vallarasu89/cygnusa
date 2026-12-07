@@ -1,0 +1,390 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { SEO } from '@/seo/SEO';
+import { Container } from '@/components/layout/Container';
+import { Breadcrumbs } from '@/components/common/Breadcrumbs';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { Button } from '@/components/common/Button';
+import { INSIGHTS } from '@/data/insights';
+import {
+  ArrowRight,
+  Cloud,
+  ShieldCheck,
+  Server,
+  BadgePercent,
+  Receipt,
+  CheckCircle2,
+} from 'lucide-react';
+import { ContactCTASection } from '@/components/sections/ContactCTASection';
+import { cn } from '@/lib/utils';
+
+export const Partners: React.FC = () => {
+  const [resourceFilter, setResourceFilter] = useState<'all' | 'cloud' | 'security'>('all');
+
+  const benefits = [
+    {
+      icon: BadgePercent,
+      title: 'Tier-1 Volume Pricing',
+      description:
+        'Direct authorized partner discounts across Microsoft 365, AWS, Azure, and enterprise cybersecurity licenses.',
+    },
+    {
+      icon: Cloud,
+      title: 'Certified Multi-Cloud',
+      description:
+        'Well-Architected deployments across AWS, Microsoft Azure, and GCP with FinOps cost governance.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Zero-Trust Security',
+      description:
+        'Authorized deployment and 24/7 management for CrowdStrike, SentinelOne, Sophos, and Fortinet.',
+    },
+    {
+      icon: Server,
+      title: 'Turnkey Hardware',
+      description:
+        'Pre-configured Dell, HP, Lenovo, and Cisco endpoints and firewalls shipped ready for zero-touch onboarding.',
+    },
+    {
+      icon: Receipt,
+      title: 'Single-Invoice Billing',
+      description:
+        'Consolidated procurement, license renewal tracking, and asset lifecycle governance under one partner.',
+    },
+  ];
+
+  const jointSolutions = [
+    {
+      title: 'Multi-Cloud & FinOps Architecture',
+      description:
+        'AWS, Microsoft Azure, and Google Cloud migrations engineered for 99.9% uptime, automated IaC, and 30%+ cloud cost savings.',
+      image:
+        'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+      href: '/services/managed-it-cloud',
+      linkText: 'Explore Cloud Practice',
+    },
+    {
+      title: 'Enterprise Cybersecurity Alliances',
+      description:
+        'End-to-end EDR/XDR, next-gen firewalls, and ISO 27001 / SOC 2 compliance backed by CrowdStrike, SentinelOne, and Fortinet.',
+      image:
+        'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80',
+      href: '/services/security-compliance',
+      linkText: 'Explore Security Practice',
+    },
+    {
+      title: 'Authorized Software & Hardware Channels',
+      description:
+        'Direct Tier-1 procurement for Microsoft Enterprise Licensing, Dell servers, Lenovo workstations, and Cisco networking.',
+      image:
+        'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
+      href: '/services/software-hardware-reseller',
+      linkText: 'Explore Procurement',
+    },
+  ];
+
+  const resourceImages = [
+    'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
+  ];
+
+  const filteredResources = INSIGHTS.filter((item) => {
+    if (resourceFilter === 'cloud') {
+      return item.tags.some((t) =>
+        ['FinOps', 'AWS', 'Azure', 'Virtual CTO'].includes(t)
+      );
+    }
+    if (resourceFilter === 'security') {
+      return item.tags.some((t) =>
+        ['Cybersecurity', 'Zero Trust', 'ISO 27001', 'Enterprise Security'].includes(t)
+      );
+    }
+    return true;
+  }).slice(0, 3);
+
+  return (
+    <>
+      <SEO
+        title="Technology Partners & Alliances | CYGNUSA Technologies"
+        description="Explore CYGNUSA's premier technology ecosystem across AWS, Microsoft Azure, GCP, CrowdStrike, Fortinet, Dell, Lenovo, and Cisco."
+        canonical="https://www.cygnusa.in/partners"
+      />
+
+      <Breadcrumbs items={[{ label: 'Partners' }]} />
+
+      {/* ===================================================================== */}
+      {/* 1. SPLIT 50/50 LIGHT EDITORIAL HERO                                   */}
+      {/* ===================================================================== */}
+      <section className="bg-white border-b border-cygnusa-border">
+        <Container className="py-8 md:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <div className="rounded-xl overflow-hidden border border-cygnusa-border bg-cygnusa-void aspect-[16/11] shadow-card">
+                <img
+                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
+                  alt="CYGNUSA Global Technology Partner Ecosystem"
+                  className="w-full h-full object-cover"
+                  loading="eager"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 text-center lg:text-left space-y-5 px-2 sm:px-6">
+              <SectionEyebrow align="left">
+                Technology Ecosystem
+              </SectionEyebrow>
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.14]">
+                Two Strengths. One Solution.
+              </h1>
+              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl mx-auto lg:mx-0">
+                CYGNUSA partners with global cloud, cybersecurity, and enterprise hardware leaders to deliver certified architectures, volume pricing, and single-point accountability.
+              </p>
+              <div className="pt-2">
+                <Button
+                  href="/contact"
+                  variant="primary"
+                  size="lg"
+                  withArrow
+                  className="rounded-[5px] bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white px-7 py-3 text-sm font-semibold shadow-sm"
+                >
+                  Partner With Us
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 2. CENTERED ECOSYSTEM STATEMENT + BULLETS (Pure White)                */}
+      {/* ===================================================================== */}
+      <section className="bg-white py-16 md:py-20 border-b border-cygnusa-border">
+        <Container>
+          <div className="max-w-3xl mx-auto space-y-6">
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-tight leading-snug">
+              CYGNUSA + Global Cloud, Security &amp; Hardware Leaders deliver resilient performance and scale.
+            </h2>
+            <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
+              Instead of juggling fragmented vendor contracts and reseller markups, growing enterprises rely on CYGNUSA as their unified technology partner—combining vendor-neutral architecture with authorized Tier-1 procurement.
+            </p>
+            <ul className="space-y-2.5 pt-1 text-sm text-cygnusa-void font-sans">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
+                <span>Certified multi-cloud delivery across AWS, Microsoft Azure, and Google Cloud</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
+                <span>Authorized cybersecurity alliances with CrowdStrike, SentinelOne, Sophos, and Fortinet</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
+                <span>Direct hardware channels for Dell Technologies, Lenovo, HP, and Cisco</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
+                <span>Consolidated single-invoice billing and automated license lifecycle tracking</span>
+              </li>
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 3. 3-COLUMN JOINT BENEFITS BENTO GRID (Ether White)                   */}
+      {/* ===================================================================== */}
+      <section className="bg-cygnusa-ether/70 py-16 md:py-24 border-b border-cygnusa-border">
+        <Container>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Top-Left Heading Cell */}
+            <div className="flex flex-col justify-center space-y-3 pr-4 py-2">
+              <SectionEyebrow align="left">Ecosystem Value</SectionEyebrow>
+              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+                Clear, tangible benefits of our joint solutions
+              </h2>
+              <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
+                Reduce licensing overhead, accelerate deployment timelines, and eliminate multi-vendor finger-pointing.
+              </p>
+            </div>
+
+            {/* 5 Benefit Cards */}
+            {benefits.map((b, idx) => {
+              const Icon = b.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card transition-all space-y-3"
+                >
+                  <div className="w-10 h-10 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-bold font-heading text-cygnusa-void">
+                    {b.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
+                    {b.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 4. 3-COLUMN JOINT SOLUTIONS + CENTERED DARK CALLOUT BANNER (White)    */}
+      {/* ===================================================================== */}
+      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+        <Container className="space-y-16">
+          <div className="max-w-2xl mx-auto text-center space-y-3">
+            <SectionEyebrow>What We Offer</SectionEyebrow>
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+              Solutions that help organizations simplify complexity, secure operations, and reduce risk
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {jointSolutions.map((sol, idx) => (
+              <article
+                key={idx}
+                className="bg-white rounded-xl border border-cygnusa-border overflow-hidden shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="aspect-[16/10] bg-cygnusa-void overflow-hidden">
+                    <img
+                      src={sol.image}
+                      alt={sol.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-6 space-y-2.5">
+                    <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
+                      {sol.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
+                      {sol.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-6 pt-2">
+                  <Link
+                    to={sol.href}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline"
+                  >
+                    <span>{sol.linkText}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Centered Dark Callout Banner (Matching Reference Image) */}
+          <div className="max-w-4xl mx-auto bg-cygnusa-void text-white rounded-2xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
+            <div className="space-y-2 text-center md:text-left">
+              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-cygnusa-gold font-heading block">
+                Tier-1 Procurement Advantage
+              </span>
+              <h3 className="text-xl sm:text-2xl font-bold font-heading text-white leading-snug">
+                Consolidate your cloud, security &amp; hardware spend with one strategic partner
+              </h3>
+            </div>
+            <Button
+              href="/contact"
+              variant="primary"
+              size="lg"
+              withArrow
+              className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold shrink-0"
+            >
+              Request Partner Quote
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 5. DARK "RESOURCES" 3-CARD SECTION (Void Black)                       */}
+      {/* ===================================================================== */}
+      <section className="bg-cygnusa-void py-16 md:py-24 text-white">
+        <Container>
+          <div className="text-center max-w-2xl mx-auto mb-10 space-y-4">
+            <SectionEyebrow variant="dark">Resources</SectionEyebrow>
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-tight">
+              Partner Frameworks &amp; Insights
+            </h2>
+
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+              {[
+                { id: 'all', label: 'All Resources' },
+                { id: 'cloud', label: 'Cloud & FinOps' },
+                { id: 'security', label: 'Security & ISO' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setResourceFilter(tab.id as typeof resourceFilter)}
+                  className={cn(
+                    'px-4 py-1.5 rounded-[5px] text-xs font-semibold transition-colors cursor-pointer',
+                    resourceFilter === tab.id
+                      ? 'bg-cygnusa-gold text-cygnusa-void'
+                      : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                  )}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {filteredResources.map((item, idx) => (
+              <article
+                key={item.id}
+                className="bg-white text-cygnusa-void rounded-xl overflow-hidden shadow-lg flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
+                    <img
+                      src={resourceImages[idx % resourceImages.length]}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-6 space-y-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block">
+                      {item.category}
+                    </span>
+                    <h3 className="text-base font-bold font-heading text-cygnusa-void line-clamp-2 leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-cygnusa-mist font-sans line-clamp-3 leading-relaxed">
+                      {item.excerpt}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-6 pt-2">
+                  <Link
+                    to={`/insights/${item.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline"
+                  >
+                    <span>Read more</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <ContactCTASection />
+    </>
+  );
+};
+
+export default Partners;

@@ -26,14 +26,14 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
   );
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Update active category when top nav item changes
+  // Sync active category when top nav item changes
   useEffect(() => {
     if (categories.length > 0) {
       setActiveCategoryId(categories[0].id);
     }
   }, [activeNavItem]);
 
-  // Handle escape key
+  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -44,7 +44,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Handle outside click
+  // Close on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
@@ -68,18 +68,17 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
       id={`mega-menu-${activeNavItem.id}`}
       role="region"
       aria-label={`${activeNavItem.label} navigation menu`}
-      initial={{ opacity: 0, y: -8, scaleY: 0.98 }}
-      animate={{ opacity: 1, y: 0, scaleY: 1 }}
-      exit={{ opacity: 0, y: -6, scaleY: 0.98 }}
-      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-      style={{ transformOrigin: 'top center' }}
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -4 }}
+      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className="absolute top-full left-0 w-full bg-white border-b border-cygnusa-border shadow-2xl z-50 overflow-hidden"
+      className="absolute top-full left-0 w-full bg-white border-b border-cygnusa-border shadow-mega-menu z-50 overflow-hidden"
     >
-      <div className="w-full max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[420px]">
-        {/* Column 1: Sidebar (3 of 12 columns = 25% width) */}
-        <div className="lg:col-span-3 h-full">
+      <div className="w-full max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        {/* Column 1: Categories Sidebar (3 cols) */}
+        <div className="lg:col-span-3">
           <MegaMenuSidebar
             categories={categories}
             activeCategoryId={activeCategoryId}
@@ -87,27 +86,25 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
           />
         </div>
 
-        {/* Column 2 & 3: Content + Feature Card (9 of 12 columns = 75% width) */}
-        <div className="lg:col-span-9 h-full">
+        {/* Column 2 & 3: Center Content (5 cols) + Featured Card (4 cols) */}
+        <div className="lg:col-span-9">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeCategoryId}
-              initial={{ opacity: 0, x: -6 }}
+              initial={{ opacity: 0, x: -4 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 6 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
+              exit={{ opacity: 0, x: 4 }}
+              transition={{ duration: 0.15, ease: 'easeOut' }}
               className="w-full h-full grid grid-cols-1 lg:grid-cols-9"
             >
-              {/* Column 2: Center Content (5 of 9 columns = ~55.5% of the remaining area) */}
-              <div className="lg:col-span-5 h-full">
+              <div className="lg:col-span-5">
                 <MegaMenuContent
                   category={currentCategory}
                   onLinkClick={onClose}
                 />
               </div>
 
-              {/* Column 3: Feature Card (4 of 9 columns = ~44.4% of the remaining area) */}
-              <div className="lg:col-span-4 h-full">
+              <div className="lg:col-span-4">
                 <MegaMenuFeatureCard
                   card={currentCategory.featureCard}
                   onLinkClick={onClose}

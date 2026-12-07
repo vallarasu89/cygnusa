@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
 import { INSIGHTS } from '@/data/insights';
 import { ArrowRight } from 'lucide-react';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 
 export const InsightsSection: React.FC = () => {
   // Filter for high-impact enterprise advisory and infrastructure insights (no AI hype)
@@ -16,9 +17,7 @@ export const InsightsSection: React.FC = () => {
       <Container>
         {/* Centered Heading: "This just in" */}
         <div className="max-w-3xl mx-auto text-center space-y-2 mb-14">
-          <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-sky block">
-            NEWS, UPDATES &amp; INSIGHTS
-          </span>
+          <SectionEyebrow>NEWS, UPDATES &amp; INSIGHTS</SectionEyebrow>
           <h2 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void tracking-tight">
             This just in
           </h2>
@@ -40,26 +39,21 @@ export const InsightsSection: React.FC = () => {
               >
                 <div>
                   {/* Top Real Photography Banner */}
-                  <div className="h-48 w-full relative overflow-hidden bg-slate-900">
+                  <div className="aspect-[16/10] w-full relative overflow-hidden bg-cygnusa-void">
                     <img
                       src={realImages[idx % realImages.length]}
                       alt={item.title}
                       className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/40 to-transparent p-6 flex flex-col justify-between" />
-                    <div className="absolute inset-0 p-6 flex flex-col justify-between pointer-events-none">
-                      <div className="flex items-center justify-between">
-                        <span className="px-2.5 py-1 bg-black/60 backdrop-blur-md text-white text-[11px] font-sans font-medium rounded-full">
-                          {item.category}
-                        </span>
-                        <span className="text-xs text-slate-200 font-sans font-medium drop-shadow">
-                          {item.readTime}
-                        </span>
-                      </div>
-                      <div className="text-white text-xs font-sans font-semibold tracking-wider opacity-90 drop-shadow">
-                        CYGNUSA PERSPECTIVE
-                      </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void/70 via-transparent to-transparent pointer-events-none" />
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+                      <span className="px-2.5 py-1 bg-cygnusa-void/90 text-white text-[11px] font-sans font-semibold rounded-[5px]">
+                        {item.category}
+                      </span>
+                      <span className="text-xs text-white font-sans font-medium bg-cygnusa-void/75 px-2 py-0.5 rounded-[5px]">
+                        {item.readTime}
+                      </span>
                     </div>
                   </div>
 

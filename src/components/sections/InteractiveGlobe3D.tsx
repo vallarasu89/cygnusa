@@ -612,9 +612,12 @@ export const InteractiveGlobe3D: React.FC = () => {
 
         {/* Left Column: Region Navigation List */}
         <div className="space-y-4">
-          <span className="text-sm font-semibold text-cygnusa-cosmic tracking-tight block mb-2 font-heading">
-            Global delivery presence
-          </span>
+          <div className="inline-flex items-center gap-3 mb-2">
+            <span className="w-6 sm:w-8 h-[2px] bg-cygnusa-gold shrink-0 rounded-full" aria-hidden="true" />
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] font-heading text-cygnusa-cosmic">
+              Global delivery presence
+            </span>
+          </div>
 
           <h2 className="font-heading text-2xl sm:text-3xl lg:text-[36px] font-bold text-cygnusa-void tracking-tight leading-tight">
             Engineering from Chennai. <br />
@@ -638,7 +641,7 @@ export const InteractiveGlobe3D: React.FC = () => {
                     onClick={() => handleSelectRegion(idx)}
                     title={isSelected ? 'Click again or double click to resume rotation' : `Focus on ${region.name}`}
                     className={`w-full flex items-center justify-between py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-xl transition-all text-left border cursor-pointer ${isSelected
-                      ? 'bg-cyan-50/70 border-cyan-400 text-cygnusa-void shadow-sm'
+                      ? 'bg-cygnusa-ether border-cygnusa-cosmic text-cygnusa-void shadow-sm'
                       : 'border-slate-100 text-slate-600 hover:text-cygnusa-void hover:bg-slate-50'
                       }`}
                   >
@@ -648,7 +651,7 @@ export const InteractiveGlobe3D: React.FC = () => {
                           {region.name}
                         </span>
                         {idx === 0 && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-100 text-cyan-800 border border-cyan-200">
+                          <span className="px-2 py-0.5 rounded-[5px] text-[10px] font-bold bg-cygnusa-gold/20 text-cygnusa-void border border-cygnusa-gold/50">
                             GLOBAL HQ
                           </span>
                         )}
@@ -660,8 +663,8 @@ export const InteractiveGlobe3D: React.FC = () => {
 
                     <div className="text-right">
                       <span
-                        className={`text-xs uppercase tracking-wider px-2.5 py-1 rounded-full border ${isSelected
-                          ? 'text-cyan-700 border-cyan-300 bg-white font-semibold'
+                        className={`text-xs uppercase tracking-wider px-2.5 py-1 rounded-[5px] border ${isSelected
+                          ? 'text-cygnusa-cosmic border-cygnusa-cosmic/40 bg-white font-semibold'
                           : 'text-slate-500 border-slate-200 bg-slate-50'
                           }`}
                       >
@@ -682,9 +685,6 @@ export const InteractiveGlobe3D: React.FC = () => {
           className="relative w-full aspect-square max-w-[580px] lg:max-w-[620px] mx-auto flex items-center justify-center select-none"
         >
 
-          {/* Ambient Radial Aura with Akasha Cyan Glow */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-400/20 via-sky-400/10 to-transparent blur-3xl pointer-events-none" />
-
           {/* Interactive WebGL Canvas */}
           <canvas
             ref={canvasRef}
@@ -696,7 +696,7 @@ export const InteractiveGlobe3D: React.FC = () => {
 
           {/* Bottom Scrub Instructions */}
           <div className="absolute -bottom-2 text-center w-full pointer-events-none z-20">
-            <span className="text-[11px] uppercase tracking-wider text-slate-500 bg-white/90 backdrop-blur-sm px-3.5 py-1 rounded-full border border-slate-200/80 shadow-sm">
+            <span className="text-[11px] uppercase tracking-wider text-cygnusa-mist bg-white px-3.5 py-1 rounded-[5px] border border-cygnusa-border shadow-subtle">
               Drag to explore · Double-click to resume rotation
             </span>
           </div>

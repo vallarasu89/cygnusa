@@ -122,7 +122,7 @@ export const SERVICES: ServiceItem[] = [
       'Complex global data privacy mandates (GDPR, India DPDP Act).',
     ],
     ourApproach: [
-      'Full-Scope VASP & Penetration Testing: Deep ethical hacking across web, mobile, API, and internal network layers.',
+      'Full-Scope VAPT & Penetration Testing: Deep ethical hacking across web, mobile, API, and internal network layers.',
       'Zero-Trust Architecture: Enforcing least-privilege access, multi-factor authentication, and encrypted communications.',
       'Compliance Readiness Sprint: Developing policy frameworks, risk registers, and audit evidence for ISO and SOC 2.',
       'Managed Detection & Response: 24/7 endpoint telemetry, automated threat isolation, and incident forensics.',
@@ -223,7 +223,7 @@ export const SERVICES: ServiceItem[] = [
       'Scalable automations that grow with your company without adding headcount.',
     ],
     techStack: ['Python', 'LangChain', 'OpenAI', 'Ollama', 'LlamaIndex', 'FastAPI', 'PostgreSQL pgvector', 'n8n'],
-    relatedCaseStudySlugs: ['performance-management-system', 'holiday-seasonz'],
+    relatedCaseStudySlugs: ['performance-management-system', 'sop-management-system'],
   },
   {
     id: 'srv-6',
@@ -264,7 +264,7 @@ export const SERVICES: ServiceItem[] = [
       'Transparent hourly or fixed monthly billing with no hidden surprises.',
     ],
     techStack: ['React', 'Node.js', 'Python', 'AWS', 'Kubernetes', 'TypeScript', 'PostgreSQL', 'Flutter'],
-    relatedCaseStudySlugs: ['apac-dice-app', 'diya-academy'],
+    relatedCaseStudySlugs: ['apac-dice-app', 'gofuel-ecosystem'],
   },
   {
     id: 'srv-7',
@@ -305,7 +305,7 @@ export const SERVICES: ServiceItem[] = [
       'Seamless 24-hour round-the-clock development cycles across global timezones.',
     ],
     techStack: ['Enterprise Security', 'Dedicated Hardware', 'ISO 27001 Compliant', 'Git Governance', 'Zero-Trust Networks'],
-    relatedCaseStudySlugs: ['tlcx-performance', 'holiday-seasonz'],
+    relatedCaseStudySlugs: ['performance-management-system', 'apac-dice-app', 'gofuel-ecosystem'],
   },
   {
     id: 'srv-8',
@@ -346,6 +346,6 @@ export const SERVICES: ServiceItem[] = [
       'Clear asset tracking preventing license sprawl and surprise true-up bills.',
     ],
     techStack: ['Microsoft 365', 'Azure', 'AWS', 'CrowdStrike', 'Cisco', 'Dell', 'Lenovo', 'Fortinet'],
-    relatedCaseStudySlugs: ['gofuel-ecosystem'],
+    relatedCaseStudySlugs: ['gofuel-ecosystem', 'sop-management-system'],
   },
 ];

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { SERVICES } from '@/data/services';
 import {
   Compass,
@@ -102,10 +103,9 @@ export const Services: React.FC = () => {
 
         <Container className="relative z-10">
           <div className="max-w-4xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-xs font-semibold text-cygnusa-sky font-heading uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-cygnusa-sky" />
-              <span>Enterprise Service Practices</span>
-            </div>
+            <SectionEyebrow align="left">
+              Enterprise Service Practices
+            </SectionEyebrow>
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-heading text-cygnusa-void tracking-tight leading-[1.12]">
               Enterprise Technology <br />
               <span className="text-cygnusa-sky">Engineered to Scale</span>

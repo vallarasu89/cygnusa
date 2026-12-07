@@ -17,7 +17,7 @@ const config: Config = {
           'cosmic-deep': '#1E3A8A',// Official Cosmic Deep
           'cosmic-navy': '#0A1E4A',// Deep enterprise container background
           void: '#0F172A',         // Void Black: primary typography & dark sections
-          
+
           // Secondary Neutrals & Surfaces (60%)
           ether: '#F0F9FF',        // Ether White: official neutral canvas (60%)
           'ether-slate': '#F8FAFC',// Secondary surface slate
@@ -25,10 +25,10 @@ const config: Config = {
           'mist-light': '#94A3B8',  // Muted metadata
           surface: '#FFFFFF',      // Pure white card surfaces
           border: '#E2E8F0',       // Subtle border
-          
+
           // Secondary Semantic
           green: '#10B981',        // Abundance Green: success states, verification, SLAs
-          
+
           // Complementary Palette (10% Single Accent per composition - Brand Guidelines Page 7)
           gold: '#F59E0B',         // Solar Gold: Important highlights, awards, alt CTAs
           violet: '#7C3AED',       // Crown Violet: Premium & enterprise, used sparingly

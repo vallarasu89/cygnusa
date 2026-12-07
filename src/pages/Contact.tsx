@@ -2,8 +2,9 @@ import React from 'react';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { ContactForm } from '@/components/forms/ContactForm';
-import { Mail, Phone, Clock, ShieldCheck } from 'lucide-react';
+import { Mail, Phone, Clock, ShieldCheck, MapPin } from 'lucide-react';
 
 export const Contact: React.FC = () => {
   return (
@@ -16,79 +17,112 @@ export const Contact: React.FC = () => {
 
       <Breadcrumbs items={[{ label: 'Contact Us' }]} />
 
-      {/* Hero */}
-      <section className="bg-white py-14 md:py-20 border-b border-cygnusa-border">
+      {/* ===================================================================== */}
+      {/* 1. ENTERPRISE HERO (Void Black + Cosmic Deep + Solar Gold)            */}
+      {/* ===================================================================== */}
+      <section className="bg-cygnusa-void text-white py-14 md:py-20 border-b border-slate-800">
         <Container>
-          <div className="max-w-3xl">
-            <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-sky mb-2 block">
-              Direct Access to Leadership
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
-              Connect with Our Technical Team
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-cygnusa-mist font-sans leading-relaxed">
-              Whether you are evaluating a Virtual CTO engagement, planning a cloud modernization sprint, or seeking audit-grade security compliance, our senior partners are ready to assist.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <SectionEyebrow align="left" variant="dark">
+                Direct Access to Leadership
+              </SectionEyebrow>
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold font-heading text-white tracking-tight leading-[1.14]">
+                Connect with Our Technical Team
+              </h1>
+              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl">
+                Whether you are evaluating a Virtual CTO engagement, planning a cloud modernization sprint, or seeking audit-grade security compliance, our senior partners are ready to assist.
+              </p>
+            </div>
+
+            {/* Right Assurance Strip */}
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+              <div className="bg-cygnusa-cosmic/30 border border-white/15 rounded-xl p-4 flex items-center justify-between">
+                <span className="text-xs text-slate-300 font-sans">Partner Response SLA</span>
+                <span className="text-sm font-bold font-heading text-cygnusa-gold">&lt; 1 Business Day</span>
+              </div>
+              <div className="bg-cygnusa-cosmic/30 border border-white/15 rounded-xl p-4 flex items-center justify-between">
+                <span className="text-xs text-slate-300 font-sans">Confidentiality</span>
+                <span className="text-sm font-bold font-heading text-white">Mutual NDA Ready</span>
+              </div>
+              <div className="bg-cygnusa-cosmic/30 border border-white/15 rounded-xl p-4 flex items-center justify-between">
+                <span className="text-xs text-slate-300 font-sans">Managed Operations</span>
+                <span className="text-sm font-bold font-heading text-cygnusa-sky">24/7/365 NOC</span>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* Main Contact Grid */}
-      <section className="bg-slate-50/70 py-16 md:py-24 border-b border-cygnusa-border">
+      {/* ===================================================================== */}
+      {/* 2. MAIN CONTACT GRID (Ether White Canvas)                             */}
+      {/* ===================================================================== */}
+      <section className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left: Contact Details & Office Addresses (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
               {/* Direct Communication Channels */}
-              <div className="bg-white p-6 sm:p-8 border border-cygnusa-border rounded-[8px] shadow-card space-y-5">
-                <h2 className="text-lg font-bold font-heading text-cygnusa-void pb-3 border-b border-cygnusa-border/70">
-                  Direct Inquiries
-                </h2>
+              <div className="bg-white p-6 sm:p-8 border border-cygnusa-border rounded-xl shadow-subtle space-y-5">
+                <div className="pb-3 border-b border-cygnusa-border/70">
+                  <SectionEyebrow align="left" className="mb-1">
+                    Direct Inquiries
+                  </SectionEyebrow>
+                  <h2 className="text-lg font-bold font-heading text-cygnusa-void">
+                    Advisory &amp; Enterprise Sales
+                  </h2>
+                </div>
 
                 <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <div className="p-2 bg-slate-100 rounded text-slate-800 shrink-0 mt-0.5">
-                      <Mail className="w-5 h-5" />
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <Mail className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-xs text-cygnusa-mist block">Enterprise Advisory &amp; Sales</span>
+                      <span className="text-xs text-cygnusa-mist block">
+                        Enterprise Advisory &amp; Sales
+                      </span>
                       <a
                         href="mailto:sales@cygnusa.in"
-                        className="text-sm font-semibold text-cygnusa-void hover:text-cygnusa-sky transition-colors"
+                        className="text-sm font-semibold text-cygnusa-void hover:text-cygnusa-sky hover:underline transition-colors"
                       >
                         sales@cygnusa.in
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <div className="p-2 bg-slate-100 rounded text-slate-800 shrink-0 mt-0.5">
-                      <Phone className="w-5 h-5" />
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <Phone className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-xs text-cygnusa-mist block">Direct Phone Line</span>
+                      <span className="text-xs text-cygnusa-mist block">
+                        Direct Phone Line
+                      </span>
                       <a
                         href="tel:+919884081174"
-                        className="text-sm font-semibold text-cygnusa-void hover:text-cygnusa-sky transition-colors"
+                        className="text-sm font-semibold text-cygnusa-void hover:text-cygnusa-sky hover:underline transition-colors"
                       >
                         +91-98840 81174
                       </a>
-                      <span className="text-xs text-slate-400 block mt-0.5">
+                      <span className="text-xs text-cygnusa-mist block mt-0.5">
                         Office: +91-80438 43960
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <div className="p-2 bg-slate-100 rounded text-slate-800 shrink-0 mt-0.5">
-                      <Clock className="w-5 h-5" />
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <Clock className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-xs text-cygnusa-mist block">Operational Hours</span>
-                      <span className="text-xs font-semibold text-cygnusa-void">
+                      <span className="text-xs text-cygnusa-mist block">
+                        Operational Hours
+                      </span>
+                      <span className="text-xs font-semibold text-cygnusa-void block">
                         Monday – Friday: 9:00 AM – 7:00 PM IST
                       </span>
-                      <span className="text-[11px] text-slate-500 block">
+                      <span className="text-[11px] text-cygnusa-mist block mt-0.5">
                         24/7/365 Tier-1 NOC monitoring for managed accounts
                       </span>
                     </div>
@@ -97,42 +131,56 @@ export const Contact: React.FC = () => {
               </div>
 
               {/* Office Locations */}
-              <div className="bg-white p-6 sm:p-8 border border-cygnusa-border rounded-[8px] shadow-card space-y-5">
-                <h2 className="text-lg font-bold font-heading text-cygnusa-void pb-3 border-b border-cygnusa-border/70">
-                  Office Locations
-                </h2>
+              <div className="bg-white p-6 sm:p-8 border border-cygnusa-border rounded-xl shadow-subtle space-y-5">
+                <div className="pb-3 border-b border-cygnusa-border/70">
+                  <SectionEyebrow align="left" className="mb-1">
+                    Global Footprint
+                  </SectionEyebrow>
+                  <h2 className="text-lg font-bold font-heading text-cygnusa-void">
+                    Office Locations
+                  </h2>
+                </div>
 
                 <div className="space-y-4 text-xs">
-                  <div className="space-y-1">
-                    <span className="font-bold text-cygnusa-sky uppercase tracking-wider block">
-                      Corporate &amp; Consulting Facility
-                    </span>
-                    <p className="text-cygnusa-mist leading-relaxed">
-                      Express Estate, Anna Salai (No. 12 Anna Salai), Chennai, Tamil Nadu 600002, India
-                    </p>
+                  <div className="space-y-1 flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-cygnusa-gold shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-cygnusa-cosmic uppercase tracking-wider block font-heading">
+                        Corporate &amp; Consulting Facility
+                      </span>
+                      <p className="text-cygnusa-mist leading-relaxed mt-0.5">
+                        Express Estate, Anna Salai (No. 12 Anna Salai), Chennai, Tamil Nadu 600002, India
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="space-y-1 pt-2 border-t border-slate-100">
-                    <span className="font-bold text-cygnusa-sky uppercase tracking-wider block">
-                      Registered Headquarters
-                    </span>
-                    <p className="text-cygnusa-mist leading-relaxed">
-                      50, Perumal Koil Garden, R.A. Puram, Chennai, Tamil Nadu 600028, India
-                    </p>
+                  <div className="space-y-1 pt-3 border-t border-cygnusa-border/60 flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-cygnusa-cosmic uppercase tracking-wider block font-heading">
+                        Registered Headquarters
+                      </span>
+                      <p className="text-cygnusa-mist leading-relaxed mt-0.5">
+                        50, Perumal Koil Garden, R.A. Puram, Chennai, Tamil Nadu 600028, India
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="space-y-1 pt-2 border-t border-slate-100">
-                    <span className="font-bold text-cygnusa-sky uppercase tracking-wider block">
-                      R&amp;D &amp; Academic Center
-                    </span>
-                    <p className="text-cygnusa-mist leading-relaxed">
-                      IIT Research Park, IIT Guwahati Campus, Guwahati, Assam 781039, India
-                    </p>
+                  <div className="space-y-1 pt-3 border-t border-cygnusa-border/60 flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-cygnusa-cosmic uppercase tracking-wider block font-heading">
+                        R&amp;D &amp; Academic Center
+                      </span>
+                      <p className="text-cygnusa-mist leading-relaxed mt-0.5">
+                        IIT Research Park, IIT Guwahati Campus, Guwahati, Assam 781039, India
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-cygnusa-border/60 flex items-center gap-2 text-xs text-slate-500">
-                  <ShieldCheck className="w-4 h-4 text-cygnusa-sky shrink-0" />
+                <div className="pt-3 border-t border-cygnusa-border/70 flex items-center gap-2 text-xs text-cygnusa-void font-medium">
+                  <ShieldCheck className="w-4 h-4 text-cygnusa-green shrink-0" />
                   <span>Mutual NDAs provided prior to any architecture review.</span>
                 </div>
               </div>

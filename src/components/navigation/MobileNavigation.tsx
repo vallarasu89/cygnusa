@@ -23,17 +23,22 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
     onClose();
   }, [location.pathname]);
 
-  // Lock background scroll when open
+  // Close on Escape key & lock background scroll when open
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) onClose();
+    };
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
     }
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     handleSectionLinkNavigation(e, href, onClose);
@@ -47,7 +52,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden flex justify-end"
+      className="fixed inset-0 z-50 bg-cygnusa-void/50 lg:hidden flex justify-end"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation"
@@ -81,8 +86,9 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleSection(item.id)}
-                  className="w-full flex items-center justify-between py-3 text-left font-heading font-semibold text-base text-cygnusa-void hover:text-cygnusa-sky transition-colors"
+                  className="w-full flex items-center justify-between py-3 text-left font-heading font-semibold text-base text-cygnusa-void hover:text-cygnusa-cosmic transition-colors"
                   aria-expanded={isExpanded}
+                  aria-controls={`mobile-nav-${item.id}`}
                 >
                   <span>{item.label}</span>
                   <ChevronDown
@@ -95,13 +101,16 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
 
                 {/* Subcategories Accordion */}
                 {isExpanded && item.categories && (
-                  <div className="pl-3 pr-1 py-2 space-y-3 bg-slate-50 rounded-[4px] mb-2">
+                  <div
+                    id={`mobile-nav-${item.id}`}
+                    className="pl-3 pr-2 py-2.5 space-y-3 bg-cygnusa-ether/60 rounded-[5px] mb-2"
+                  >
                     {item.categories.map((cat) => (
                       <div key={cat.id} className="space-y-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-sky block">
+                        <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-cosmic block">
                           {cat.title}
                         </span>
-                        <div className="pl-2 space-y-1.5 border-l-2 border-cygnusa-sky/40">
+                        <div className="pl-2 space-y-1.5 border-l-2 border-cygnusa-sky/50">
                           {cat.links.map((link, lIdx) => (
                             <Link
                               key={lIdx}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/common/Button';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Mail, Phone } from 'lucide-react';
 
 export const ContactCTASection: React.FC = () => {
@@ -16,9 +17,9 @@ export const ContactCTASection: React.FC = () => {
       <Container className="relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
           <div className="space-y-3 text-center md:text-left">
-            <span className="text-sm font-semibold text-cygnusa-cosmic tracking-tight block mb-2 font-heading">
+            <SectionEyebrow align="left" className="mb-1">
               Start a conversation
-            </span>
+            </SectionEyebrow>
             <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
               Ready to give it a try?
             </h2>
@@ -33,9 +34,9 @@ export const ContactCTASection: React.FC = () => {
               variant="primary"
               size="lg"
               withArrow
-              className="rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white px-8 py-3.5 font-semibold text-xs sm:text-sm shadow-sm transition-all duration-200 whitespace-nowrap"
+              className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-8 py-3.5 font-bold text-xs sm:text-sm shadow-sm transition-all duration-200 whitespace-nowrap"
             >
-              Contact sales
+              Book a Free Consultation
             </Button>
           </div>
         </div>

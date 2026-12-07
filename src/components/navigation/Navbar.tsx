@@ -13,6 +13,7 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [hideForSubNav, setHideForSubNav] = useState(false);
   const location = useLocation();
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -26,10 +27,24 @@ export const Navbar: React.FC = () => {
 
   const activeNavItem = NAVIGATION_DATA.find((item) => item.id === activeMenuId);
 
-  // Close submenu on route change
+  // Close submenu and reset sub-nav override on route change
   useEffect(() => {
     setActiveMenuId(null);
+    setHideForSubNav(false);
   }, [location.pathname]);
+
+  // Listen for sticky page sub-nav handoff
+  useEffect(() => {
+    const handleSubNavSticky = (e: Event) => {
+      const customEvent = e as CustomEvent<boolean>;
+      setHideForSubNav(Boolean(customEvent.detail));
+      if (customEvent.detail) {
+        setActiveMenuId(null);
+      }
+    };
+    window.addEventListener('cygnusa:subnav-sticky', handleSubNavSticky);
+    return () => window.removeEventListener('cygnusa:subnav-sticky', handleSubNavSticky);
+  }, []);
 
   // Scroll detection for sticky header transition
   useEffect(() => {
@@ -78,14 +93,17 @@ export const Navbar: React.FC = () => {
     <>
       <header
         onMouseLeave={handleMouseLeave}
-        className="sticky top-0 z-40 w-full bg-white transition-all duration-200 border-b border-cygnusa-border relative"
+        className={cn(
+          'sticky top-0 z-40 w-full bg-white transition-all duration-200 border-b border-cygnusa-border relative',
+          hideForSubNav && '-translate-y-full opacity-0 pointer-events-none'
+        )}
       >
         <div
           className={cn(
             'w-full bg-white transition-all duration-200',
             isScrolled
-              ? 'bg-white/95 backdrop-blur-md border-b border-cygnusa-border/80 h-[80px]'
-              : 'h-[88px]'
+              ? 'border-b border-cygnusa-border h-[76px]'
+              : 'h-[84px]'
           )}
         >
           <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
@@ -119,17 +137,22 @@ export const Navbar: React.FC = () => {
                     key={item.id}
                     className="relative h-full flex items-center"
                     onMouseEnter={() => handleMouseEnter(item.id)}
+                    onFocus={() => handleMouseEnter(item.id)}
                   >
                     <Link
                       to={item.href}
                       onClick={(e) => handleNavClick(e, item)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') setActiveMenuId(null);
+                      }}
                       aria-expanded={isOpen}
                       aria-haspopup={hasSubNav}
+                      aria-controls={hasSubNav ? `mega-menu-${item.id}` : undefined}
                       className={cn(
-                        'group flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-semibold font-heading tracking-tight transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent',
+                        'group flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-semibold font-heading tracking-tight transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40 rounded-[5px] bg-transparent',
                         isActive
-                          ? 'text-cygnusa-sky font-bold'
-                          : 'text-cygnusa-void hover:text-cygnusa-sky'
+                          ? 'text-cygnusa-cosmic font-bold'
+                          : 'text-cygnusa-void hover:text-cygnusa-cosmic'
                       )}
                     >
                       <span>{item.label}</span>
@@ -137,7 +160,7 @@ export const Navbar: React.FC = () => {
                         <ChevronDown
                           className={cn(
                             'w-3.5 h-3.5 transition-transform duration-200 shrink-0',
-                            isOpen ? 'rotate-180 text-cygnusa-sky' : 'text-slate-400 group-hover:text-cygnusa-sky'
+                            isOpen ? 'rotate-180 text-cygnusa-sky' : 'text-slate-400 group-hover:text-cygnusa-cosmic'
                           )}
                         />
                       )}
@@ -146,7 +169,7 @@ export const Navbar: React.FC = () => {
                     {/* Active Bottom Highlight Bar */}
                     {isActive && (
                       <span
-                        className="absolute bottom-0 left-3 right-3 h-[2.5px] bg-cygnusa-sky rounded-t-full pointer-events-none"
+                        className="absolute bottom-0 left-3 right-3 h-[2.5px] bg-cygnusa-sky pointer-events-none"
                         aria-hidden="true"
                       />
                     )}
@@ -168,11 +191,11 @@ export const Navbar: React.FC = () => {
                 <Search className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
 
-              {/* Unique Enterprise Pill CTA Button */}
+              {/* Enterprise CTA Button */}
               <div className="hidden sm:block">
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs md:text-sm font-semibold font-sans tracking-wide shadow-sm transition-all duration-200 active:scale-[0.98]"
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[5px] bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs md:text-sm font-semibold font-sans tracking-wide shadow-sm transition-all duration-200 active:scale-[0.98]"
                 >
                   <span>Contact Sales</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -202,9 +225,12 @@ export const Navbar: React.FC = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: 0.16 }}
                 onClick={() => setActiveMenuId(null)}
-                className="fixed inset-0 top-[88px] bg-slate-950/20 backdrop-blur-[2px] z-40"
+                className={cn(
+                  'fixed inset-0 bg-cygnusa-void/20 z-40',
+                  isScrolled ? 'top-[76px]' : 'top-[84px]'
+                )}
               />
 
               <MegaMenu

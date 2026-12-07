@@ -1,53 +1,237 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { getServiceSchema } from '@/seo/schema';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
+import { Button } from '@/components/common/Button';
 import { SERVICES } from '@/data/services';
 import { CASE_STUDIES } from '@/data/caseStudies';
 import {
-  Compass,
-  Cloud,
-  ShieldCheck,
-  Code,
-  Cpu,
-  Users,
-  Building2,
-  ShoppingBag,
-  CheckCircle2,
   ArrowRight,
-  Server,
+  ChevronDown,
+  ChevronUp,
+  ShieldCheck,
   Zap,
-  Lock,
-  ChevronRight,
-  TrendingDown,
+  Layers,
   Award,
-  Target,
-  Briefcase,
-  Sliders,
+  Check,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { EditorialCaseCard } from '@/components/common/EditorialCaseCard';
+import { cn } from '@/lib/utils';
+
+interface ServiceVspConfig {
+  heroKicker: string;
+  stats: { value: string; label: string }[];
+  faqs: { q: string; a: string }[];
+  tiers: {
+    name: string;
+    subtitle: string;
+    highlight?: boolean;
+    specs: string[];
+  }[];
+}
+
+const SERVICE_VSP_CONFIG: Record<string, ServiceVspConfig> = {
+  'virtual-cto': {
+    heroKicker: 'Strategic Executive Advisory',
+    stats: [
+      { value: '60%', label: 'Executive cost savings vs. full-time CTO hire' },
+      { value: '40%', label: 'Average reduction in redundant cloud & SaaS spend' },
+      { value: '99.9%', label: 'Production availability across governed architectures' },
+    ],
+    tiers: [
+      {
+        name: 'Advisory Retainer',
+        subtitle: 'For seed & Series-A leadership teams',
+        specs: [
+          '10–15 hrs/month fractional CTO access',
+          'Quarterly technology & budget roadmap',
+          'Vendor contract & SaaS license audit',
+          'Monthly executive board reporting',
+        ],
+      },
+      {
+        name: 'Growth CTO',
+        subtitle: 'For scaling mid-market enterprises',
+        highlight: true,
+        specs: [
+          '25–40 hrs/month embedded leadership',
+          'Multi-cloud & microservices governance',
+          'ISO 27001 / SOC 2 readiness oversight',
+          'Engineering hiring & sprint KPI alignment',
+        ],
+      },
+      {
+        name: 'Enterprise Transformation',
+        subtitle: 'For complex multi-region modernisation',
+        specs: [
+          'Dedicated principal architect + CTO pod',
+          'M&A technical due diligence & integration',
+          'Full FinOps & AI adoption governance',
+          '24/7 NOC & incident escalation oversight',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What organizations benefit from a Virtual CTO?',
+        a: 'Fast-growing SMBs, funded startups, and mid-market enterprises that need senior architectural leadership, vendor governance, and board-level tech strategy without $250k+ full-time executive overhead.',
+      },
+      {
+        q: 'How is CYGNUSA Virtual CTO different from traditional consulting?',
+        a: 'We do not hand over static slide decks. Our fractional CTOs embed into your leadership team and are backed by in-house cloud, security, and software engineering pods ready to execute.',
+      },
+      {
+        q: 'Are your technology recommendations vendor-neutral?',
+        a: 'Yes, 100%. Our advisory is completely independent of software reseller quotas or proprietary hardware lock-in.',
+      },
+      {
+        q: 'How quickly can a Virtual CTO engagement start?',
+        a: 'We initiate our 360° Tech & Architecture Audit within 5 business days of kickoff and deliver an actionable 12-month roadmap in the first 30 days.',
+      },
+    ],
+  },
+  'managed-it-cloud': {
+    heroKicker: '24/7 Cloud & NOC Operations',
+    stats: [
+      { value: '99.9%', label: 'Guaranteed infrastructure uptime SLA' },
+      { value: '35%', label: 'Average monthly cloud spend reduction via FinOps' },
+      { value: '15 min', label: 'Critical severity-1 incident response time' },
+    ],
+    tiers: [
+      {
+        name: 'Core Monitoring',
+        subtitle: '24/7 observability & alerting',
+        specs: [
+          '24/7/365 NOC telemetry & uptime checks',
+          'Automated daily immutable backups',
+          'Monthly patch & OS security updates',
+          'Standard business-hours escalation',
+        ],
+      },
+      {
+        name: 'Managed Cloud Pro',
+        subtitle: 'Full multi-cloud SLA & FinOps',
+        highlight: true,
+        specs: [
+          'AWS, Azure & GCP unified management',
+          '99.9% uptime SLA with 15-min response',
+          'Quarterly FinOps cost rightsizing',
+          'Tested multi-region disaster recovery',
+        ],
+      },
+      {
+        name: 'Enterprise Resilient',
+        subtitle: 'Mission-critical zero-downtime ops',
+        specs: [
+          'Dedicated SRE & Kubernetes pod',
+          'Active-active failover architecture',
+          'ISO 20000-1 & ISO 27001 audit evidence',
+          'Custom compliance & SIEM integration',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which cloud providers do you manage?',
+        a: 'We manage single-cloud, multi-cloud, and hybrid environments across AWS, Microsoft Azure, Google Cloud Platform, and on-premise infrastructure.',
+      },
+      {
+        q: 'How do you reduce monthly cloud bills?',
+        a: 'Our FinOps engineers audit idle compute, rightsize instances, optimize storage tiers, and implement reserved/spot capacity strategies—typically saving 25–40%.',
+      },
+      {
+        q: 'What happens during a critical outage?',
+        a: 'Our 24/7/365 NOC receives real-time telemetry alerts and initiates automated runbooks and senior SRE escalation within 15 minutes.',
+      },
+      {
+        q: 'Do we retain full root and account ownership?',
+        a: 'Always. All cloud accounts, IAM roles, and Terraform infrastructure-as-code repositories remain 100% under your company ownership.',
+      },
+    ],
+  },
+};
+
+const DEFAULT_VSP_CONFIG: ServiceVspConfig = {
+  heroKicker: 'Enterprise Practice',
+  stats: [
+    { value: '99.9%', label: 'Production reliability & SLA commitment' },
+    { value: '40%', label: 'Average operational efficiency improvement' },
+    { value: '100%', label: 'ISO 27001 aligned delivery & code ownership' },
+  ],
+  tiers: [
+    {
+      name: 'Discovery & Audit',
+      subtitle: 'Rapid assessment & blueprint',
+      specs: [
+        'Comprehensive architecture & risk audit',
+        'Prioritized 90-day execution roadmap',
+        'Security & compliance gap analysis',
+        'Fixed-scope deliverable documentation',
+      ],
+    },
+    {
+      name: 'Dedicated Delivery',
+      subtitle: 'End-to-end engineering & governance',
+      highlight: true,
+      specs: [
+        'Dedicated senior CYGNUSA delivery pod',
+        'Bi-weekly agile sprint demonstrations',
+        'Automated CI/CD & QA test coverage',
+        'Direct Slack, Jira & GitHub integration',
+      ],
+    },
+    {
+      name: 'Managed Scale',
+      subtitle: 'Long-term 24/7 operations & optimization',
+      specs: [
+        '24/7 monitoring & SLA-backed support',
+        'Continuous performance & cost tuning',
+        'Ongoing security patching & audits',
+        'Quarterly executive KPI reviews',
+      ],
+    },
+  ],
+  faqs: [
+    {
+      q: 'How does CYGNUSA structure project engagements?',
+      a: 'We offer flexible engagement models including fixed-scope discovery audits, dedicated agile sprint pods, and ongoing SLA-backed managed services.',
+    },
+    {
+      q: 'How do you ensure security and compliance?',
+      a: 'All delivery follows ISO/IEC 27001:2022 controls, zero-trust access principles, and encrypted CI/CD pipelines.',
+    },
+    {
+      q: 'Will our internal team own the code and IP?',
+      a: 'Yes, 100%. Every line of code, documentation, and infrastructure template is committed directly to your repositories with full IP ownership.',
+    },
+    {
+      q: 'How soon can we get started?',
+      a: 'Following an initial technical discovery call, we can assemble your tailored delivery team and begin onboarding within 5 to 7 business days.',
+    },
+  ],
+};
 
 export const ServiceDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const [activeTab, setActiveTab] = useState<number>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useEffect(() => {
+    setActiveTab(0);
+    setOpenFaq(0);
+  }, [slug]);
+
   const service = SERVICES.find((s) => s.slug === slug);
 
   if (!service) {
     return <Navigate to="/services" replace />;
   }
 
-  const iconMap: Record<string, React.ElementType> = {
-    Compass,
-    Cloud,
-    ShieldCheck,
-    Code,
-    Cpu,
-    Users,
-    Building2,
-    ShoppingBag,
-  };
-  const Icon = iconMap[service.iconName] || Code;
+  const config = SERVICE_VSP_CONFIG[service.slug] || DEFAULT_VSP_CONFIG;
 
   const serviceSchema = getServiceSchema(
     service.title,
@@ -55,17 +239,44 @@ export const ServiceDetail: React.FC = () => {
     `https://www.cygnusa.in/services/${service.slug}`
   );
 
-  // Find related case studies
   const relatedCases = CASE_STUDIES.filter((cs) =>
     service.relatedCaseStudySlugs.includes(cs.slug)
   );
 
-  const isVirtualCTO = service.slug === 'virtual-cto';
+  // 4-column "Run on just one" value strip
+  const fourPillars = service.ourApproach.slice(0, 4).map((item, idx) => {
+    const [title, desc] = item.includes(':')
+      ? item.split(/:(.+)/)
+      : [`Pillar 0${idx + 1}`, item];
+    const icons = [Layers, Zap, ShieldCheck, Award];
+    return {
+      title: title.trim(),
+      description: (desc || item).trim(),
+      Icon: icons[idx % icons.length],
+    };
+  });
+
+  // Interactive tabs for "The power of a unified practice"
+  const platformTabs = service.keyCapabilities.slice(0, 4).map((cap, idx) => ({
+    label: cap.split('&')[0].split('(')[0].trim(),
+    fullTitle: cap,
+    description:
+      service.benefits[idx] ||
+      service.businessChallenges[idx] ||
+      service.shortDescription,
+    challengeSolved: service.businessChallenges[idx] || service.shortDescription,
+    image:
+      idx === 0
+        ? service.imageUrl
+        : idx === 1
+        ? service.diagramUrl
+        : service.heroImage,
+  }));
 
   return (
     <>
       <SEO
-        title={`${service.title} | Strategic Executive IT Advisory | CYGNUSA`}
+        title={`${service.title} | ${service.category} | CYGNUSA Technologies`}
         description={service.heroSummary}
         canonical={`https://www.cygnusa.in/services/${service.slug}`}
         structuredData={serviceSchema}
@@ -78,731 +289,411 @@ export const ServiceDetail: React.FC = () => {
         ]}
       />
 
-      {/* ========================================================================= */}
-      {/* 1. HERO SECTION: Editorial Asymmetrical Enterprise Hero (Hitachi Inspired) */}
-      {/* ========================================================================= */}
-      <section className="relative bg-[#080E1C] text-white pt-14 pb-20 md:pt-20 md:pb-28 border-b border-slate-800/80 overflow-hidden">
-        {/* Subtle Precision Drafting Grid (Zero AI Glow) */}
+      {/* ===================================================================== */}
+      {/* 1. VSP ONE BLOCK HERO: Dark High-Impact Product/Service Banner        */}
+      {/* ===================================================================== */}
+      <section className="relative bg-cygnusa-void text-white py-16 md:py-24 border-b border-slate-800 overflow-hidden">
         <div
-          className="absolute inset-0 pointer-events-none opacity-[0.035]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-          }}
+          className="absolute inset-0 opacity-20 bg-cover bg-center pointer-events-none"
+          style={{ backgroundImage: `url(${service.heroImage})` }}
         />
-
-        {/* Subtle Ambient Lighting */}
-        <div className="absolute top-0 right-10 w-[500px] h-[400px] bg-sky-900/15 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-slate-800/20 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-cygnusa-void via-cygnusa-void/95 to-cygnusa-cosmic/70 pointer-events-none" />
 
         <Container className="relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Narrative Column (7 cols) */}
-            <div className="lg:col-span-7 space-y-6">
-              {/* Category Kicker */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[11px] font-mono uppercase tracking-wider text-slate-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-                <span>{service.category.toUpperCase()} PRACTICE</span>
-                <span className="text-slate-600">|</span>
-                <span className="text-slate-400 font-sans">Fractional Leadership</span>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-gold font-heading block">
+                {service.category} · {config.heroKicker}
+              </span>
 
-              {/* Title & Tagline */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-sky-400 shrink-0 shadow-inner">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-heading text-white tracking-tight leading-[1.08]">
-                    {service.title}
-                  </h1>
-                </div>
+              <h1 className="text-3xl sm:text-5xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.12]">
+                {service.title}
+              </h1>
 
-                <p className="text-xl sm:text-2xl font-semibold text-sky-300 font-heading leading-snug">
-                  {service.tagline}
-                </p>
-              </div>
+              <p className="text-lg sm:text-xl font-medium text-sky-200 font-heading">
+                {service.tagline}
+              </p>
 
-              {/* Lead Description */}
               <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl">
                 {service.heroSummary}
               </p>
 
-              {/* CTAs: Primary Solid Sky + Secondary Ghost */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <a
+              <div className="pt-3 flex flex-wrap items-center gap-4">
+                <Button
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-cygnusa-sky hover:bg-sky-400 text-white font-semibold text-xs sm:text-sm transition-all duration-200 shadow-md shadow-sky-950/60 group"
+                  variant="primary"
+                  size="lg"
+                  withArrow
+                  className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
                 >
-                  <span>Consult Our Technical Team</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </a>
-
-                <a
-                  href="#case-studies"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-900/60 hover:bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-white text-xs sm:text-sm font-medium transition-all duration-200"
+                  Book a Free Consultation
+                </Button>
+                <Button
+                  href="#portfolio"
+                  variant="outline"
+                  size="lg"
+                  className="rounded-[5px] border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
                 >
-                  <span>View Related Case Studies</span>
-                </a>
-              </div>
-
-              {/* Trust Indicators Strip Directly Below CTAs */}
-              <div className="pt-6 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-[11px] font-mono text-slate-400">
-                <div className="flex items-center gap-2">
-                  <Lock className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                  <span className="truncate">ISO 27001 Baseline</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Server className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                  <span className="truncate">Tier-1 Hyperscaler SLA</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Zap className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                  <span className="truncate">100% Code Ownership</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Briefcase className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span className="truncate">25+ Yrs Leadership</span>
-                </div>
+                  Compare Engagement Tiers
+                </Button>
               </div>
             </div>
 
-            {/* Right Editorial Visual Composition (5 cols) */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl group">
+              <div className="rounded-xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900 aspect-[16/10]">
                 <img
-                  src={
-                    isVirtualCTO
-                      ? 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80'
-                      : service.imageUrl
-                  }
-                  alt={`${service.title} Executive Advisory Session`}
-                  className="w-full h-[420px] sm:h-[480px] object-cover object-center filter brightness-[0.82] contrast-105 group-hover:scale-[1.02] transition-transform duration-700 select-none"
+                  src={service.imageUrl}
+                  alt={service.title}
+                  className="w-full h-full object-cover"
                   loading="eager"
                 />
-
-                {/* Scrim Gradient for Contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent pointer-events-none" />
-
-                {/* Top Taxonomy Tag */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-slate-300">
-                  <span className="px-2.5 py-1 rounded bg-slate-950/80 backdrop-blur-md border border-white/10 uppercase tracking-wider">
-                    Executive Technology Advisory
-                  </span>
-                  <span className="px-2.5 py-1 rounded bg-emerald-950/80 backdrop-blur-md border border-emerald-500/30 text-emerald-300 font-sans font-medium">
-                    Verified C-Suite Impact
-                  </span>
-                </div>
-
-                {/* Docked Credential Card at Bottom */}
-                <div className="absolute bottom-4 left-4 right-4 bg-slate-950/90 backdrop-blur-md rounded-xl p-4 border border-white/15 text-white shadow-xl space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-sky-400">
-                    <span>FRACTIONAL OPEX MODEL</span>
-                    <span>ROI: 35%+</span>
-                  </div>
-                  <p className="text-xs font-semibold text-slate-100 font-heading">
-                    Enterprise Technical Governance Without C-Level Overhead
-                  </p>
-                  <p className="text-[11px] text-slate-400 font-sans leading-relaxed">
-                    Direct access to veteran enterprise architects guiding roadmaps, vendor contracts, and security audits.
-                  </p>
-                </div>
               </div>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* ========================================================================= */}
-      {/* 2. PROBLEM & SOLUTION: Editorial Asymmetrical Split (Hitachi Vantara)    */}
-      {/* ========================================================================= */}
-      <section className="bg-[#F8FAFC] py-20 md:py-28 border-b border-slate-200/90 relative">
+      {/* ===================================================================== */}
+      {/* 2. "RUN ON JUST ONE" — 4-COLUMN VALUE PILLAR STRIP (Pure White)       */}
+      {/* ===================================================================== */}
+      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
         <Container>
-          {/* Section Header */}
-          <div className="max-w-3xl mb-14 space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-cygnusa-sky block">
-              // VALUE REALIZATION &amp; STRATEGIC ALIGNMENT
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-slate-950 tracking-tight leading-tight">
-              Addressing Bottlenecks with Proven Engineering
+          <div className="max-w-2xl mx-auto text-center mb-14 space-y-3">
+            <SectionEyebrow>Unified Methodology</SectionEyebrow>
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+              Built for reliability, speed, and scale
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 font-sans leading-relaxed">
-              How we diagnose operational roadblocks, eliminate architectural debt, and engineer high-availability production systems for fast-growth enterprises.
+            <p className="text-sm text-cygnusa-mist font-sans">
+              Four foundational pillars powering every CYGNUSA {service.title} engagement.
             </p>
           </div>
 
-          {/* Asymmetrical Editorial Comparison Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            {/* Left Column: Operational Bottlenecks (5 cols) */}
-            <div className="lg:col-span-5 flex flex-col justify-between bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm">
-              <div className="space-y-6">
-                <div className="border-b border-slate-100 pb-4">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block mb-1">
-                    DIAGNOSTIC ANALYSIS
-                  </span>
-                  <h3 className="text-lg font-bold font-heading text-slate-950 flex items-center gap-2">
-                    <span>The Cost of Inaction</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {fourPillars.map((pillar, idx) => {
+              const PillarIcon = pillar.Icon;
+              return (
+                <div key={idx} className="space-y-3">
+                  <div className="w-10 h-10 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shadow-xs">
+                    <PillarIcon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-bold font-heading text-cygnusa-cosmic leading-snug">
+                    {pillar.title}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1 font-sans leading-relaxed">
-                    Unresolved technical complexity creates an operational ceiling that throttles commercial growth.
+                  <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
+                    {pillar.description}
                   </p>
                 </div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
 
-                <div className="space-y-5">
-                  {service.businessChallenges.map((challenge, idx) => (
-                    <div key={idx} className="flex items-start gap-3.5 group">
-                      <span className="font-mono text-xs font-semibold text-slate-400 group-hover:text-slate-800 transition-colors mt-0.5 shrink-0 w-6">
-                        0{idx + 1}
+      {/* ===================================================================== */}
+      {/* 3. INTERACTIVE TABBED PLATFORM SPOTLIGHT (Ether White #F0F9FF)        */}
+      {/* ===================================================================== */}
+      <section className="bg-cygnusa-ether py-16 md:py-24 border-b border-cygnusa-border">
+        <Container>
+          <div className="max-w-2xl mx-auto text-center mb-10 space-y-3">
+            <SectionEyebrow>The Power of One Partner</SectionEyebrow>
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+              Modernize mission-critical operations
+            </h2>
+          </div>
+
+          {/* Horizontal Tab Selector */}
+          <div className="flex flex-wrap justify-center gap-2 mb-10">
+            {platformTabs.map((tab, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActiveTab(idx)}
+                className={cn(
+                  'px-4 py-2.5 rounded-[5px] text-xs sm:text-sm font-semibold font-sans transition-all cursor-pointer border',
+                  activeTab === idx
+                    ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic shadow-sm'
+                    : 'bg-white text-cygnusa-void border-cygnusa-border hover:border-cygnusa-cosmic/60'
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Active Tab Showcase Card */}
+          <div className="bg-white rounded-2xl border border-cygnusa-border shadow-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-6 p-8 sm:p-12 space-y-5">
+              <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-sky font-heading block">
+                0{activeTab + 1} · Core Capability
+              </span>
+              <h3 className="text-xl sm:text-2xl font-bold font-heading text-cygnusa-void leading-snug">
+                {platformTabs[activeTab].fullTitle}
+              </h3>
+              <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
+                {platformTabs[activeTab].description}
+              </p>
+
+              <div className="p-4 rounded-xl bg-cygnusa-ether border border-cygnusa-border space-y-1">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-cygnusa-cosmic font-heading block">
+                  Challenge Addressed
+                </span>
+                <p className="text-xs sm:text-sm text-cygnusa-void font-sans">
+                  {platformTabs[activeTab].challengeSolved}
+                </p>
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-cygnusa-sky hover:underline"
+                >
+                  <span>Schedule a technical walkthrough</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 h-full min-h-[300px] lg:min-h-[400px] bg-cygnusa-void">
+              <img
+                src={platformTabs[activeTab].image}
+                alt={platformTabs[activeTab].fullTitle}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 4. PORTFOLIO & ENGAGEMENT TIERS COMPARISON (Pure White)               */}
+      {/* ===================================================================== */}
+      <section id="portfolio" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
+        <Container>
+          <div className="max-w-2xl mx-auto text-center mb-12 space-y-3">
+            <SectionEyebrow>Engagement Portfolio</SectionEyebrow>
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+              {service.title} Engagement Models
+            </h2>
+            <p className="text-sm text-cygnusa-mist font-sans">
+              Flexible delivery tiers calibrated to your operational scale and internal team maturity.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {config.tiers.map((tier, idx) => (
+              <div
+                key={idx}
+                className={cn(
+                  'rounded-xl border p-6 sm:p-8 flex flex-col justify-between space-y-6 transition-all',
+                  tier.highlight
+                    ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic shadow-xl'
+                    : 'bg-white text-cygnusa-void border-cygnusa-border shadow-subtle'
+                )}
+              >
+                <div className="space-y-4">
+                  <div className="space-y-1">
+                    {tier.highlight && (
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-gold font-heading block">
+                        Recommended Tier
                       </span>
-                      <div className="space-y-1">
-                        <p className="text-xs sm:text-sm text-slate-700 font-sans leading-relaxed">
-                          {challenge}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                    )}
+                    <h3 className="text-lg font-bold font-heading">
+                      {tier.name}
+                    </h3>
+                    <p
+                      className={cn(
+                        'text-xs font-sans',
+                        tier.highlight ? 'text-sky-100' : 'text-cygnusa-mist'
+                      )}
+                    >
+                      {tier.subtitle}
+                    </p>
+                  </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-mono">
-                <span>IMPACT: REVENUE AT RISK</span>
-                <span className="text-rose-600 font-semibold">CRITICAL BOTTLENECK</span>
-              </div>
-            </div>
-
-            {/* Right Column: 4-Pillar Methodology (7 cols) */}
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
-              <div>
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
-                    SYSTEMIC INTERVENTION · 4-PILLAR METHODOLOGY
-                  </span>
-                  <span className="text-xs font-semibold text-cygnusa-sky font-mono">
-                    PROVEN EXECUTION
-                  </span>
-                </div>
-
-                {/* 2x2 Clean Editorial Architecture Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {service.ourApproach.map((step, idx) => {
-                    const [stepTitle, stepDesc] = step.includes(':')
-                      ? step.split(/:(.+)/)
-                      : [`Phase 0${idx + 1}`, step];
-
-                    const iconList = [Compass, Target, Sliders, ShieldCheck];
-                    const StepIcon = iconList[idx % iconList.length];
-
-                    return (
-                      <div
-                        key={idx}
-                        className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md hover:border-cygnusa-sky/50 transition-all duration-200 flex flex-col justify-between space-y-3 group"
+                  <ul className="space-y-2.5 pt-3 border-t border-current/10">
+                    {tier.specs.map((spec, sIdx) => (
+                      <li
+                        key={sIdx}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm font-sans"
                       >
-                        <div className="space-y-2.5">
-                          <div className="flex items-center justify-between">
-                            <div className="w-8 h-8 rounded-lg bg-sky-50 text-cygnusa-sky flex items-center justify-center text-xs font-semibold">
-                              <StepIcon className="w-4 h-4" />
-                            </div>
-                            <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider">
-                              PILLAR 0{idx + 1}
-                            </span>
-                          </div>
-
-                          <h4 className="text-xs sm:text-sm font-bold font-heading text-slate-950 group-hover:text-cygnusa-sky transition-colors">
-                            {stepTitle}
-                          </h4>
-
-                          <p className="text-xs text-slate-600 font-sans leading-relaxed">
-                            {stepDesc || step}
-                          </p>
-                        </div>
-
-                        <div className="pt-2 border-t border-slate-100 flex items-center gap-1.5 text-[10px] text-slate-400 font-mono">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                          <span>Audited Production Standard</span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Bottom Assurance Bar */}
-              <div className="p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span className="font-sans text-slate-200">
-                    Every recommendation is backed by vendor-neutral audits and ISO 27001 compliance standards.
-                  </span>
-                </div>
-                <Link
-                  to="/contact"
-                  className="font-semibold text-sky-300 hover:text-white shrink-0 inline-flex items-center gap-1 transition-colors"
-                >
-                  <span>Request Assessment</span>
-                  <ArrowRight className="w-3 h-3" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 3. ENTERPRISE BLUEPRINT: Alternating Editorial Storytelling (Hitachi)      */}
-      {/* ========================================================================= */}
-      {/* Story 1: Architectural Rigor & Zero-Trust Governance (Image Left, Text Right) */}
-      <section className="bg-white py-20 md:py-28 border-b border-slate-200/90 overflow-hidden">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Visual Architecture Image (6 cols) */}
-            <div className="lg:col-span-6 relative group">
-              <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-xl bg-slate-900 aspect-[16/11]">
-                <img
-                  src={service.diagramUrl}
-                  alt={`${service.title} Architecture Specification`}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-
-                {/* Docked Architecture Specification Badge */}
-                <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-                  <div className="flex items-center gap-2 text-[10px] font-mono text-sky-400 uppercase tracking-wider">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <span>PRODUCTION ARCHITECTURE SPECIFICATION</span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-bold font-heading text-slate-100">
-                    Enterprise Zero-Trust &amp; Resilient Multi-Cloud Blueprint
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Architecture Narrative (6 cols) */}
-            <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-cygnusa-sky block">
-                // ARCHITECTURAL RIGOR
-              </span>
-
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-slate-950 leading-tight tracking-tight">
-                Enterprise Blueprint &amp; Delivery Standard
-              </h2>
-
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
-                Our deployments follow a strict zero-trust, cloud-native blueprint designed to eliminate single points of failure. Every engagement includes structured documentation, audit trails, and automated compliance gates.
-              </p>
-
-              {/* Clean Editorial Feature Blocks with Hairline Borders */}
-              <div className="space-y-3.5 pt-1">
-                <div className="p-4 sm:p-5 bg-[#F8FAFC] border border-slate-200/90 rounded-xl flex items-start gap-4 shadow-sm hover:border-cygnusa-sky/40 transition-colors">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-cygnusa-sky shrink-0 shadow-xs">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold font-heading text-slate-950">
-                      Zero-Trust Security Controls
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed font-sans">
-                      Role-based access controls (RBAC), end-to-end encryption in transit and at rest, and automated secret rotation meeting ISO 27001 mandates.
-                    </p>
-                  </div>
+                        <Check
+                          className={cn(
+                            'w-4 h-4 shrink-0 mt-0.5',
+                            tier.highlight ? 'text-cygnusa-gold' : 'text-cygnusa-green'
+                          )}
+                        />
+                        <span>{spec}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="p-4 sm:p-5 bg-[#F8FAFC] border border-slate-200/90 rounded-xl flex items-start gap-4 shadow-sm hover:border-cygnusa-sky/40 transition-colors">
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-cygnusa-sky shrink-0 shadow-xs">
-                    <Server className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold font-heading text-slate-950">
-                      High Availability &amp; Multi-Region Redundancy
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed font-sans">
-                      Active-passive and active-active failover topologies with automated health checks, RPO under 15 minutes, and zero-downtime cutovers.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <Link
-                  to="/solutions"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-sky-700 transition-colors"
-                >
-                  <span>Explore Enterprise Cloud Architecture</span>
-                  <ChevronRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Story 2: Executive Stewardship & Boardroom Alignment (ALTERNATING: Text Left, Image Right!) */}
-      <section className="bg-[#F8FAFC] py-20 md:py-28 border-b border-slate-200/90 overflow-hidden">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Executive Narrative (6 cols) */}
-            <div className="lg:col-span-6 space-y-6 order-2 lg:order-1">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-cygnusa-sky block">
-                // EXECUTIVE STEWARDSHIP
-              </span>
-
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-slate-950 leading-tight tracking-tight">
-                Bridging the Gap Between Board Vision &amp; Engineering Velocity
-              </h2>
-
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
-                Technology investments must translate directly into balance sheet advantages. We provide fractional CTO leadership to boardrooms, executive committees, and founders—attending strategy sessions, directing vendor negotiations, and aligning engineering milestones directly with commercial revenue goals.
-              </p>
-
-              {/* Clean Feature Blocks */}
-              <div className="space-y-3.5 pt-1">
-                <div className="p-4 sm:p-5 bg-white border border-slate-200/90 rounded-xl flex items-start gap-4 shadow-sm hover:border-cygnusa-sky/40 transition-colors">
-                  <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-cygnusa-sky shrink-0 shadow-xs">
-                    <TrendingDown className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold font-heading text-slate-950">
-                      Fractional OpEx Predictability
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed font-sans">
-                      Eliminate $250k+ full-time executive salary and equity overhead while securing seasoned C-level architecture directors on an agile retainer.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-4 sm:p-5 bg-white border border-slate-200/90 rounded-xl flex items-start gap-4 shadow-sm hover:border-cygnusa-sky/40 transition-colors">
-                  <div className="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-cygnusa-sky shrink-0 shadow-xs">
-                    <Award className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold font-heading text-slate-950">
-                      100% Vendor-Neutral Advisory
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed font-sans">
-                      Objective strategic guidance completely unclouded by software reseller commissions, proprietary lock-in, or hardware vendor quotas.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-sky-700 transition-colors"
-                >
-                  <span>Schedule a Confidential Executive Briefing</span>
-                  <ChevronRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Alternating Image on Right (6 cols) */}
-            <div className="lg:col-span-6 relative group order-1 lg:order-2">
-              <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-xl bg-slate-900 aspect-[16/11]">
-                <img
-                  src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80"
-                  alt="CYGNUSA Strategic Technology Roadmap Session"
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-
-                {/* Docked Trust Seal */}
-                <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-                  <div className="flex items-center gap-2 text-[10px] font-mono text-emerald-400 uppercase tracking-wider">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <span>EXECUTIVE BOARDROOM STEWARDSHIP</span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-bold font-heading text-slate-100">
-                    60% Cost Efficiency vs Full-Time Executive Hire
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 4. CAPABILITIES & BUSINESS BENEFITS: Editorial Grid & High-Impact ROI Cards */}
-      {/* ========================================================================= */}
-      <section className="bg-white py-20 md:py-28 border-b border-slate-200/90">
-        <Container>
-          {/* Section Header */}
-          <div className="max-w-3xl mb-14 space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-cygnusa-sky block">
-              // CAPABILITIES &amp; VALUE EQUATION
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-slate-950 tracking-tight leading-tight">
-              Executive Capabilities. Measurable Business ROI.
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 font-sans leading-relaxed">
-              From foundational architecture audits to board-level strategic advisory, we deliver institutional-grade technology governance without full-time executive overhead.
-            </p>
-          </div>
-
-          {/* Part 1: High-Impact Business ROI Counter Cards (Hitachi Vantara Trust Style) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16">
-            <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-sm space-y-2 hover:border-cygnusa-sky/40 transition-colors">
-              <span className="block text-3xl sm:text-4xl font-bold font-heading text-slate-950 tracking-tight">
-                Up to 60%
-              </span>
-              <span className="text-xs font-bold font-heading text-cygnusa-sky uppercase tracking-wider block">
-                Executive Cost Savings
-              </span>
-              <p className="text-xs text-slate-600 font-sans leading-relaxed pt-1">
-                Compared to hiring a full-time enterprise C-level executive, with zero equity dilution.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-sm space-y-2 hover:border-cygnusa-sky/40 transition-colors">
-              <span className="block text-3xl sm:text-4xl font-bold font-heading text-slate-950 tracking-tight">
-                25+ Years
-              </span>
-              <span className="text-xs font-bold font-heading text-cygnusa-sky uppercase tracking-wider block">
-                Battle-Tested Experience
-              </span>
-              <p className="text-xs text-slate-600 font-sans leading-relaxed pt-1">
-                Immediate access to seasoned technology directors across cloud, security, and scale.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-sm space-y-2 hover:border-cygnusa-sky/40 transition-colors">
-              <span className="block text-3xl sm:text-4xl font-bold font-heading text-slate-950 tracking-tight">
-                100%
-              </span>
-              <span className="text-xs font-bold font-heading text-cygnusa-sky uppercase tracking-wider block">
-                Vendor Neutrality
-              </span>
-              <p className="text-xs text-slate-600 font-sans leading-relaxed pt-1">
-                Recommendations dictated solely by your business goals—zero vendor sales quotas.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-sm space-y-2 hover:border-cygnusa-sky/40 transition-colors">
-              <span className="block text-3xl sm:text-4xl font-bold font-heading text-slate-950 tracking-tight">
-                Zero Risk
-              </span>
-              <span className="text-xs font-bold font-heading text-cygnusa-sky uppercase tracking-wider block">
-                De-risked Scale &amp; Audits
-              </span>
-              <p className="text-xs text-slate-600 font-sans leading-relaxed pt-1">
-                Comprehensive guardrails across cloud migration, AI adoption, and regulatory compliance.
-              </p>
-            </div>
-          </div>
-
-          {/* Part 2: Core Deliverables (Clean Editorial Grid) */}
-          <div className="space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200/90 pb-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-950 font-heading">
-                Core Service Capabilities &amp; Deliverables
-              </span>
-              <span className="text-xs font-mono text-slate-400">
-                05 Strategic Competencies
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {service.keyCapabilities.map((cap, idx) => (
-                <div
-                  key={idx}
-                  className="p-5 rounded-xl bg-white border border-slate-200/90 hover:border-cygnusa-sky/60 hover:shadow-md transition-all duration-200 space-y-3 group"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 rounded-lg bg-sky-50 text-cygnusa-sky flex items-center justify-center font-mono text-xs font-bold">
-                      0{idx + 1}
-                    </div>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  </div>
-
-                  <h3 className="text-sm font-bold font-heading text-slate-950 group-hover:text-cygnusa-sky transition-colors leading-snug">
-                    {cap}
-                  </h3>
-
-                  <p className="text-xs text-slate-500 font-sans leading-relaxed">
-                    Formal enterprise specifications, structured architectural documentation, and executive board reporting.
-                  </p>
-                </div>
-              ))}
-
-              {/* Dedicated Capability CTA Tile */}
-              <div className="p-5 rounded-xl bg-gradient-to-br from-slate-900 to-slate-950 text-white flex flex-col justify-between space-y-4">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-sky-400 block mb-1">
-                    CUSTOM ENGAGEMENT SCOPE
-                  </span>
-                  <h4 className="text-sm font-bold font-heading text-white">
-                    Need a tailored advisory pod?
-                  </h4>
-                  <p className="text-xs text-slate-400 mt-1.5 font-sans leading-relaxed">
-                    We calibrate fractional CTO hours to your growth stage—from 10 hours/month advisory to full-time architecture leadership.
-                  </p>
-                </div>
-
-                <a
+                <Button
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-white transition-colors"
+                  variant={tier.highlight ? 'primary' : 'outline'}
+                  size="md"
+                  className={cn(
+                    'w-full rounded-[5px]',
+                    tier.highlight
+                      ? 'bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold'
+                      : 'border-cygnusa-cosmic text-cygnusa-cosmic hover:bg-cygnusa-cosmic hover:text-white'
+                  )}
                 >
-                  <span>Inquire About Engagement Tiers</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                  Request Scope &amp; Pricing
+                </Button>
               </div>
-            </div>
+            ))}
           </div>
 
-          {/* Part 3: Integrated Technologies & Standards Strip */}
-          <div className="mt-14 pt-8 border-t border-slate-200/90">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700 font-mono">
-                ENGINEERING STANDARDS &amp; ARCHITECTURAL STACK:
+          {/* Tech Stack & Standards Row */}
+          {service.techStack.length > 0 && (
+            <div className="mt-12 pt-8 border-t border-cygnusa-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-mist font-heading">
+                Supported Platforms &amp; Standards
               </span>
-
               <div className="flex flex-wrap gap-2">
                 {service.techStack.map((tech, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 bg-[#F8FAFC] border border-slate-200/90 text-xs rounded-md text-slate-700 font-mono font-medium hover:border-cygnusa-sky/50 transition-colors"
+                    className="px-3 py-1 bg-cygnusa-ether border border-cygnusa-border text-xs rounded-[5px] text-cygnusa-void font-sans font-medium"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
             </div>
+          )}
+        </Container>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 5. RECOGNITION & 3 BOLD METRICS BANNER (Cosmic Deep -> Sky Gradient)  */}
+      {/* ===================================================================== */}
+      <section className="bg-cygnusa-void py-16 md:py-20 text-white border-b border-slate-800">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-gold font-heading block">
+                ISO-Audited Assurance
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold font-heading text-white leading-tight">
+                Enterprise-grade SLAs backed by 25+ years of leadership
+              </h2>
+              <p className="text-sm text-slate-300 font-sans leading-relaxed">
+                Every {service.title} engagement is governed by ISO/IEC 27001:2022, ISO 20000-1, and ISO 9001 quality standards.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {config.stats.map((stat, idx) => (
+                <div
+                  key={idx}
+                  className="bg-cygnusa-cosmic/40 border border-cygnusa-cosmic/80 rounded-xl p-6 space-y-2"
+                >
+                  <span className="block text-3xl sm:text-4xl font-bold font-heading text-cygnusa-gold">
+                    {stat.value}
+                  </span>
+                  <p className="text-xs text-slate-200 font-sans leading-relaxed">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* ========================================================================= */}
-      {/* 5. RELATED CASE STUDIES: Deep Charcoal / Obsidian Band (Hitachi Inspired)   */}
-      {/* ========================================================================= */}
-      {relatedCases.length > 0 && (
-        <section
-          id="case-studies"
-          className="bg-[#0A0F1D] py-20 md:py-28 text-white relative overflow-hidden border-b border-slate-800"
-        >
-          {/* Subtle Grid Lines */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-[0.03]"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-              backgroundSize: '40px 40px',
-            }}
-          />
+      {/* ===================================================================== */}
+      {/* 6. FREQUENTLY ASKED QUESTIONS ACCORDION (2-Column Split on White)     */}
+      {/* ===================================================================== */}
+      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+            <div className="lg:col-span-4 space-y-3">
+              <SectionEyebrow align="left">FAQ</SectionEyebrow>
+              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
+                Answers to common technical and commercial questions about our {service.title} practice.
+              </p>
+            </div>
 
-          <Container className="relative z-10">
-            {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-slate-800 pb-8">
-              <div className="max-w-2xl space-y-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 block">
-                  // PROVEN OUTCOMES &amp; CASE EVIDENCE
-                </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-white tracking-tight">
+            <div className="lg:col-span-8 divide-y divide-cygnusa-border border-t border-b border-cygnusa-border">
+              {config.faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={idx} className="py-5">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                    >
+                      <span className="text-sm sm:text-base font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-sky transition-colors">
+                        {faq.q}
+                      </span>
+                      {isOpen ? (
+                        <ChevronUp className="w-4 h-4 text-cygnusa-sky shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 text-cygnusa-mist shrink-0" />
+                      )}
+                    </button>
+                    {isOpen && (
+                      <p className="mt-3 text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed pr-6">
+                        {faq.a}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 7. RESOURCES & RELATED CASE STUDIES (Ether White #F0F9FF)             */}
+      {/* ===================================================================== */}
+      {relatedCases.length > 0 && (
+        <section className="bg-cygnusa-ether py-16 md:py-24 border-b border-cygnusa-border">
+          <Container>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div className="space-y-2">
+                <SectionEyebrow align="left">
+                  Resources &amp; Insights
+                </SectionEyebrow>
+                <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight">
                   Related Case Studies
                 </h2>
-                <p className="text-sm text-slate-400 font-sans leading-relaxed">
-                  Real-world production results achieved through our {service.title} and strategic engineering engagements.
-                </p>
               </div>
-
               <Link
                 to="/case-studies"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-sky-400 hover:text-sky-300 font-mono uppercase tracking-wider group shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cygnusa-sky hover:underline"
               >
-                <span>View All Case Studies</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                <span>View all case studies</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            {/* 3 Large Editorial Enterprise Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {relatedCases.map((cs) => {
-                // High-resolution real photography mapping for case studies
-                const casePhotoMap: Record<string, string> = {
-                  'gofuel-ecosystem':
-                    'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
-                  'sop-management-system':
-                    'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=80',
-                  'performance-management-system':
-                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
-                };
-                const cardImage =
-                  casePhotoMap[cs.slug] || cs.imageUrl || 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80';
-
-                return (
-                  <article
-                    key={cs.id}
-                    className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden hover:border-sky-500/60 hover:shadow-xl hover:shadow-sky-950/40 transition-all duration-300 flex flex-col justify-between group"
-                  >
-                    <div>
-                      {/* Real Technology Photography Banner */}
-                      <div className="relative h-52 overflow-hidden bg-slate-950">
-                        <img
-                          src={cardImage}
-                          alt={cs.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 filter brightness-[0.75] contrast-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-
-                        {/* Domain Tag */}
-                        <span className="absolute top-3 left-3 px-3 py-1 rounded bg-slate-950/85 backdrop-blur-md text-white text-[10px] font-mono uppercase tracking-wider border border-white/10">
-                          {cs.domain}
-                        </span>
-
-                        {/* Top Metric Highlight Pill */}
-                        {cs.metrics && cs.metrics[0] && (
-                          <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded bg-emerald-950/90 text-emerald-300 text-[11px] font-mono font-bold border border-emerald-500/30">
-                            {cs.metrics[0].label}: {cs.metrics[0].value}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Card Content */}
-                      <div className="p-6 space-y-3">
-                        <span className="text-[11px] font-mono text-sky-400 block font-semibold">
-                          Client: {cs.client}
-                        </span>
-
-                        <h3 className="text-base sm:text-lg font-bold font-heading text-white group-hover:text-sky-300 transition-colors line-clamp-2 leading-snug">
-                          {cs.title}
-                        </h3>
-
-                        <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed font-sans">
-                          {cs.solution || cs.challenge}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Card Footer */}
-                    <div className="p-6 pt-0">
-                      <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <span className="text-[11px] font-mono text-slate-500">
-                          Production Verified
-                        </span>
-                        <Link
-                          to={`/case-studies#${cs.slug}`}
-                          className="text-xs font-semibold text-white group-hover:text-sky-400 inline-flex items-center gap-1.5 transition-colors"
-                        >
-                          <span>Read Architecture</span>
-                          <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+              {relatedCases.map((cs) => (
+                <EditorialCaseCard
+                  key={cs.id}
+                  cs={cs}
+                  imageUrl={
+                    cs.imageUrl ||
+                    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80'
+                  }
+                />
+              ))}
             </div>
           </Container>
         </section>
       )}
 
-      {/* ========================================================================= */}
-      {/* 6. FINAL CTA SECTION & GLOBAL FOOTER                                      */}
-      {/* ========================================================================= */}
+      {/* ===================================================================== */}
+      {/* 8. PRE-FOOTER CONTACT CTA                                             */}
+      {/* ===================================================================== */}
       <ContactCTASection />
     </>
   );

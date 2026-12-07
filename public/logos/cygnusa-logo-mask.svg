@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <!-- CYGNUSA Orbit "CA" Mark — Solid #000 Opaque Paths for CSS Mask -->
+  <path
+    d="M112 108C103 123 87 132 69 132C40 132 18 110 18 80C18 50 40 28 69 28C89 28 106 39 114 55C122 39 139 28 159 28C184 28 202 45 212 72L224 106C228 117 222 128 211 131C200 134 189 127 185 116L173 82C168 68 158 60 146 60C131 60 121 71 116 85C114 93 113 101 112 108ZM69 60C57 60 49 69 49 80C49 91 57 100 69 100C81 100 89 91 89 80C89 69 81 60 69 60Z"
+    fill="#000000"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+  />
+  <!-- Inner Orbital Sphere -->
+  <circle cx="147" cy="106" r="17" fill="#000000" />
+  <!-- Satellite Orbit Dot -->
+  <circle cx="166" cy="136" r="5" fill="#000000" />
+</svg>

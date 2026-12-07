@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/common/Button';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -73,25 +74,23 @@ export const HeroSection: React.FC = () => {
           loading="eager"
         />
 
-        {/* Light Dark / Mild Overlay (Balanced visibility of the IT illustration + crisp white text readability) */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/50 to-slate-950/80" />
-        <div className="absolute inset-0 bg-radial-gradient from-transparent via-slate-950/30 to-slate-950/70" />
+        {/* Dark Enterprise Scrim for Crisp Text Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-cygnusa-void/85 via-cygnusa-void/70 to-cygnusa-void/90" />
       </div>
 
       <Container className="relative z-10">
         {/* Top Centered Hero Content */}
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-slate-100 uppercase tracking-wider">
-            <span className="w-2 h-2 rounded-full bg-cygnusa-gold animate-pulse" />
-            <span>Enterprise Technology &amp; Cloud Infrastructure</span>
-          </div>
+          <SectionEyebrow variant="dark">
+            Enterprise Technology &amp; Cloud Infrastructure
+          </SectionEyebrow>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-heading tracking-tight leading-[1.12] text-white drop-shadow-sm">
+          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold font-heading tracking-tight leading-[1.1] text-white">
             Building the foundation for <br className="hidden sm:inline" />
-            what's next
+            what&apos;s next
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-200 font-sans max-w-2xl mx-auto leading-relaxed drop-shadow">
+          <p className="text-base sm:text-lg text-slate-200 font-sans max-w-2xl mx-auto leading-relaxed">
             Mission-critical cloud infrastructure, audit-ready cybersecurity, and strategic technology leadership engineered for fast-growing mid-market enterprises.
           </p>
 
@@ -100,7 +99,7 @@ export const HeroSection: React.FC = () => {
               href="/services"
               variant="outline"
               size="lg"
-              className="rounded-full border-white/40 text-white bg-slate-900/60 backdrop-blur-sm hover:bg-white hover:text-cygnusa-void px-8 py-3 text-sm font-semibold transition-all shadow-md"
+              className="rounded-[5px] border-white/40 text-white bg-cygnusa-void/70 hover:bg-white hover:text-cygnusa-void px-8 py-3 text-sm font-semibold transition-all shadow-md"
             >
               Explore the platform
             </Button>
@@ -108,7 +107,8 @@ export const HeroSection: React.FC = () => {
               href="/contact"
               variant="primary"
               size="lg"
-              className="rounded-full bg-cygnusa-gold hover:bg-amber-500 text-slate-950 px-8 py-3 text-sm font-bold transition-all shadow-lg"
+              withArrow
+              className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-8 py-3 text-sm font-bold transition-all shadow-lg"
             >
               Book a Consultation
             </Button>
@@ -141,7 +141,7 @@ export const HeroSection: React.FC = () => {
                     className={cn(
                       'relative flex-1 min-w-[200px] py-4 sm:py-5 px-6 text-sm font-heading transition-all duration-200 text-center select-none focus-visible:outline-none focus-visible:bg-slate-50',
                       isActive
-                        ? 'text-cygnusa-void font-bold bg-white'
+                        ? 'text-cygnusa-cosmic font-bold bg-white'
                         : 'text-slate-500 font-medium hover:text-cygnusa-void hover:bg-slate-50/70'
                     )}
                   >
@@ -149,7 +149,7 @@ export const HeroSection: React.FC = () => {
                     {isActive && (
                       <motion.span
                         layoutId="activeTabUnderline"
-                        className="absolute bottom-0 left-0 right-0 h-[3px] bg-cygnusa-sky"
+                        className="absolute bottom-0 left-0 right-0 h-[3px] bg-cygnusa-cosmic"
                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                       />
                     )}
@@ -159,7 +159,7 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Tab Body (Split View with Smooth Crossfade Animation) */}
-            <div className="p-8 sm:p-12 lg:p-14 overflow-hidden min-h-[380px] flex items-center">
+            <div className="p-5 sm:p-10 lg:p-14 overflow-hidden min-h-[360px] flex items-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab}
@@ -186,7 +186,7 @@ export const HeroSection: React.FC = () => {
                         href={current.ctaHref}
                         variant="outline"
                         size="lg"
-                        className="rounded-full border-2 border-cygnusa-sky text-cygnusa-sky hover:bg-cygnusa-sky hover:text-white px-8 py-3 font-semibold transition-all duration-200 text-sm shadow-sm"
+                        className="rounded-[5px] border-2 border-cygnusa-cosmic text-cygnusa-cosmic hover:bg-cygnusa-cosmic hover:text-white px-7 py-2.5 font-semibold transition-all duration-200 text-sm shadow-sm"
                       >
                         {current.ctaText}
                       </Button>
@@ -213,10 +213,10 @@ export const HeroSection: React.FC = () => {
                       {/* Subtle bottom shadow overlay for pill contrast */}
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
 
-                      {/* Floating Product Badge (Hitachi Vantara Reference Style) */}
+                      {/* Floating Product Badge */}
                       <a
                         href={current.pillHref}
-                        className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 text-xs font-semibold text-cygnusa-void shadow-lg backdrop-blur-md border border-slate-200/80 hover:bg-white hover:text-cygnusa-sky transition-all duration-200 group-hover:shadow-xl"
+                        className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-[5px] bg-white text-xs font-semibold text-cygnusa-void shadow-lg border border-cygnusa-border hover:border-cygnusa-cosmic hover:text-cygnusa-cosmic transition-all duration-200"
                       >
                         <span>{current.pillText}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-cygnusa-sky transition-transform group-hover:translate-x-0.5" />

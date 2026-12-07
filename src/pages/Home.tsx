@@ -8,8 +8,7 @@ import { FeaturedReportSection } from '@/components/sections/FeaturedReportSecti
 import { InsightsSection } from '@/components/sections/InsightsSection';
 import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
 import { InteractiveGlobeSection } from '@/components/sections/InteractiveGlobe3D';
-import { PartnershipStripSection } from '@/components/sections/PartnershipStripSection';
-import { ResourcesDarkSection } from '@/components/sections/ResourcesDarkSection';
+import { LogoRevealSection } from '@/components/sections/LogoRevealSection';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 
 export const Home: React.FC = () => {
@@ -47,13 +46,10 @@ export const Home: React.FC = () => {
       {/* 7. Interactive 3D Real-World Earth: Global Delivery Grid */}
       <InteractiveGlobeSection />
 
-      {/* 8. Vibrant Enterprise Partnership Action Strip */}
-      <PartnershipStripSection />
+      {/* 8. Scroll-Driven CYGNUSA Brand Logo Reveal */}
+      <LogoRevealSection />
 
-      {/* 9. Resources & Insights Dark Container */}
-      <ResourcesDarkSection />
-
-      {/* 10. Minimal Fluid Pre-Footer: "Ready to give it a try?" */}
+      {/* 9. Minimal Fluid Pre-Footer: "Ready to give it a try?" */}
       <ContactCTASection />
     </>
   );
