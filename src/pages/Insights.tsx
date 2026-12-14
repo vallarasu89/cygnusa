@@ -24,7 +24,7 @@ export const Insights: React.FC = () => {
   const initialCategory = searchParams.get('category') || 'All';
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const categories = ['All', 'Tools & Templates', 'Article', 'Technology Update', 'Case Study'];
+  const categories = ['All', 'Tools & Templates', 'Article', 'Technology Update', 'Case Study', 'Company News'];
 
   useEffect(() => {
     const cat = searchParams.get('category');
